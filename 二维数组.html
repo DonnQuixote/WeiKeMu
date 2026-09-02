@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>二维数组 · 方阵映射教学演示</title>
+    <style>
+        /* ===== 全局重置 & 严肃风格 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 32px 36px 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        /* ===== 顶部：标题 & 引入 ===== */
+        .header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 18px;
+            margin-bottom: 28px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .title-text {
+            font-size: 26px;
+            font-weight: 600;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .title-badge {
+            font-size: 14px;
+            font-weight: 500;
+            background: #eef2f6;
+            color: #334155;
+            padding: 2px 14px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 6px;
+            border-left: 4px solid #2563eb;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        .subtitle code {
+            background: #e2e8f0;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .subtitle .highlight {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        /* ===== 主体：水平并排 ===== */
+        .main-area {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 40px 60px;
+            margin: 8px 0 16px;
+        }
+
+        /* ---- 方阵区域 ---- */
+        .matrix-section,
+        .array-section {
+            flex: 0 1 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 280px;
+        }
+
+        .section-label {
+            font-size: 17px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .section-label .label-badge {
+            font-size: 12px;
+            font-weight: 500;
+            background: #f1f5f9;
+            color: #475569;
+            padding: 0 12px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .matrix-wrapper,
+        .array-wrapper {
+            position: relative;
+            display: inline-block;
+            background: #ffffff;
+            padding: 16px 16px 12px 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        /* ---- 网格容器 ---- */
+        .matrix-grid-container,
+        .array-grid-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* 列索引（上方） */
+        .col-labels,
+        .array-col-labels {
+            display: grid;
+            grid-template-columns: 28px repeat(5, 64px);
+            margin-bottom: 4px;
+            margin-left: 0px;
+        }
+        .col-labels .corner,
+        .array-col-labels .corner {
+            grid-column: 1;
+        }
+        .col-labels .col-label,
+        .array-col-labels .col-label {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            padding: 4px 0;
+        }
+
+        /* 行索引 + 网格 */
+        .grid-row-wrapper,
+        .array-grid-row-wrapper {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+        }
+
+        .row-labels,
+        .array-row-labels {
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+            gap: 4px;
+            margin-right: 6px;
+            padding-top: 0px;
+        }
+        .row-labels .row-label,
+        .array-row-labels .row-label {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            width: 28px;
+            flex-shrink: 0;
+        }
+
+        /* ---- 方阵网格 ---- */
+        .matrix-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 64px);
+            grid-template-rows: repeat(5, 64px);
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        .cell {
+            width: 64px;
+            height: 64px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0f172a;
+            cursor: pointer;
+            transition: border 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            user-select: none;
+            position: relative;
+            background-color: #e2e8f0;
+        }
+
+        .cell .coord {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            color: #1e293b;
+        }
+
+        .cell .icon {
+            font-size: 16px;
+            line-height: 1;
+            margin-bottom: 1px;
+            opacity: 0.7;
+        }
+
+        /* 严肃交互：悬停仅改变边框 */
+        .cell:hover {
+            border-color: #94a3b8;
+            box-shadow: 0 0 0 2px rgba(148, 163, 184, 0.1);
+        }
+
+        /* 选中状态：醒目但不花哨 */
+        .cell.active {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15), inset 0 0 0 1px #ffffff;
+            background-color: #ffffff !important;
+            transform: none;
+        }
+
+        .cell .cell-index-hint {
+            position: absolute;
+            bottom: 2px;
+            right: 4px;
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.2);
+            pointer-events: none;
+        }
+
+        /* ---- 数组网格 ---- */
+        .array-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 64px);
+            grid-template-rows: repeat(5, 64px);
+            gap: 4px;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        .array-cell {
+            width: 64px;
+            height: 64px;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0f172a;
+            transition: border 0.2s ease, box-shadow 0.2s ease, background 0.15s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            user-select: none;
+            background-color: #f8fafc;
+        }
+
+        .array-cell .arr-val {
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            color: #0f172a;
+        }
+
+        .array-cell .arr-hint {
+            font-size: 9px;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.25);
+            margin-top: 1px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* 数组高亮：对应方阵选中 */
+        .array-cell.highlight {
+            border-color: #2563eb;
+            background-color: #eff6ff !important;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+            transform: none;
+        }
+
+        /* 数组悬停预览（非激活时） */
+        .array-cell.preview {
+            border-color: #94a3b8;
+            background-color: #f1f5f9;
+        }
+
+        /* ---- 连接器（中间箭头） ---- */
+        .connection-hint {
+            display: flex;
+            align-items: center;
+            font-size: 28px;
+            font-weight: 300;
+            color: #94a3b8;
+            padding: 0 4px;
+            user-select: none;
+            flex-shrink: 0;
+            margin-top: 28px;
+        }
+
+        /* ===== 底部控制区 ===== */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px 24px;
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .controls .btn-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 7px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+            background: #ffffff;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+        .btn:active:not(:disabled) {
+            background: #e2e8f0;
+            transform: none;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: #1e40af;
+            border-color: #1e40af;
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-success {
+            background: #059669;
+            border-color: #059669;
+            color: white;
+        }
+        .btn-success:hover:not(:disabled) {
+            background: #10b981;
+            border-color: #10b981;
+        }
+
+        .btn-warning {
+            background: #d97706;
+            border-color: #d97706;
+            color: white;
+        }
+        .btn-warning:hover:not(:disabled) {
+            background: #f59e0b;
+            border-color: #f59e0b;
+        }
+
+        .btn-danger {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+        }
+        .btn-danger:hover:not(:disabled) {
+            background: #dc2626;
+            border-color: #dc2626;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #cbd5e1;
+        }
+        .btn-outline:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .controls .info-display {
+            display: flex;
+            align-items: center;
+            gap: 16px 24px;
+            flex-wrap: wrap;
+            padding: 4px 16px 4px 16px;
+            background: #ffffff;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-display .info-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .info-display .info-tag {
+            font-weight: 400;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .info-display .info-value {
+            font-weight: 600;
+            color: #0f172a;
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            min-width: 60px;
+        }
+
+        .info-display .info-value.highlight-text {
+            color: #1e40af;
+        }
+
+        .status-badge {
+            padding: 2px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            background: #e2e8f0;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .status-badge.running {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        /* ===== 教学提示（严肃风格） ===== */
+        .teaching-tip {
+            text-align: center;
+            font-size: 14px;
+            color: #334155;
+            margin-top: 16px;
+            padding: 8px 16px;
+            background: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .teaching-tip .tip-icon {
+            font-size: 16px;
+            color: #64748b;
+        }
+        .teaching-tip .tip-text {
+            font-weight: 400;
+        }
+        .teaching-tip .tip-highlight {
+            font-weight: 600;
+            color: #1e40af;
+            background: #eff6ff;
+            padding: 0 8px;
+            border-radius: 4px;
+            border: 1px solid #bfdbfe;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 920px) {
+            .container {
+                padding: 24px 18px;
+            }
+            .main-area {
+                gap: 30px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .matrix-section,
+            .array-section {
+                min-width: 240px;
+            }
+            .matrix-grid,
+            .array-grid {
+                grid-template-columns: repeat(5, 52px);
+                grid-template-rows: repeat(5, 52px);
+                gap: 3px;
+                padding: 3px;
+            }
+            .cell,
+            .array-cell {
+                width: 52px;
+                height: 52px;
+                font-size: 12px;
+            }
+            .cell .coord {
+                font-size: 11px;
+            }
+            .array-cell .arr-val {
+                font-size: 13px;
+            }
+            .col-labels,
+            .array-col-labels {
+                grid-template-columns: 24px repeat(5, 52px);
+            }
+            .row-labels .row-label,
+            .array-row-labels .row-label {
+                height: 52px;
+                width: 24px;
+                font-size: 12px;
+            }
+            .col-labels .col-label,
+            .array-col-labels .col-label {
+                font-size: 12px;
+            }
+            .connection-hint {
+                font-size: 22px;
+                margin-top: 20px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .controls .btn-group {
+                justify-content: center;
+            }
+            .controls .info-display {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .container {
+                padding: 16px 10px;
+            }
+            .title-text {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 13px;
+                padding: 10px 14px;
+            }
+            .matrix-grid,
+            .array-grid {
+                grid-template-columns: repeat(5, 40px);
+                grid-template-rows: repeat(5, 40px);
+                gap: 2px;
+                padding: 2px;
+            }
+            .cell,
+            .array-cell {
+                width: 40px;
+                height: 40px;
+                font-size: 10px;
+                border-width: 1.5px;
+            }
+            .cell .coord {
+                font-size: 9px;
+            }
+            .cell .icon {
+                font-size: 12px;
+            }
+            .array-cell .arr-val {
+                font-size: 11px;
+            }
+            .array-cell .arr-hint {
+                font-size: 7px;
+            }
+            .col-labels,
+            .array-col-labels {
+                grid-template-columns: 18px repeat(5, 40px);
+            }
+            .row-labels .row-label,
+            .array-row-labels .row-label {
+                height: 40px;
+                width: 18px;
+                font-size: 10px;
+            }
+            .col-labels .col-label,
+            .array-col-labels .col-label {
+                font-size: 10px;
+            }
+            .matrix-wrapper,
+            .array-wrapper {
+                padding: 8px 8px 6px 6px;
+            }
+            .section-label {
+                font-size: 14px;
+            }
+            .main-area {
+                gap: 18px;
+            }
+            .connection-hint {
+                font-size: 18px;
+                margin-top: 12px;
+            }
+            .btn {
+                font-size: 12px;
+                padding: 5px 12px;
+            }
+            .teaching-tip {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="title-row">
+                <span class="title-text">二维数组 · 方阵映射</span>
+                <span class="title-badge">教学演示</span>
+            </div>
+            <div class="subtitle">
+                <strong>案例引入</strong>：运动会入场方阵中，每个位置由「行」和「列」唯一确定。
+                该结构对应二维数组 <code>a[行][列]</code>。点击方阵中的任意位置，右侧数组将同步高亮对应的元素。
+            </div>
+        </div>
+
+        <!-- ===== MAIN AREA ===== -->
+        <div class="main-area">
+            <!-- 左：方阵 -->
+            <div class="matrix-section">
+                <div class="section-label">
+                    方阵图示
+                    <span class="label-badge">点击探索</span>
+                </div>
+                <div class="matrix-wrapper">
+                    <div class="matrix-grid-container">
+                        <div class="col-labels" id="matrixColLabels">
+                            <div class="corner"></div>
+                        </div>
+                        <div class="grid-row-wrapper">
+                            <div class="row-labels" id="matrixRowLabels"></div>
+                            <div class="matrix-grid" id="matrixGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 连接符 -->
+            <div class="connection-hint">⟷</div>
+
+            <!-- 右：二维数组 -->
+            <div class="array-section">
+                <div class="section-label">
+                    二维数组
+                    <span class="label-badge">a[行][列]</span>
+                </div>
+                <div class="array-wrapper">
+                    <div class="array-grid-container">
+                        <div class="array-col-labels" id="arrayColLabels">
+                            <div class="corner"></div>
+                        </div>
+                        <div class="array-grid-row-wrapper">
+                            <div class="array-row-labels" id="arrayRowLabels"></div>
+                            <div class="array-grid" id="arrayGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== CONTROLS ===== -->
+        <div class="controls">
+            <div class="btn-group">
+                <button class="btn btn-success" id="btnDemo">▶ 自动演示</button>
+                <button class="btn btn-warning" id="btnPause" disabled>⏸ 暂停</button>
+                <button class="btn btn-outline" id="btnReset">⟳ 重置</button>
+            </div>
+
+            <div class="info-display">
+                <span class="info-item">
+                    <span class="info-tag">📍 位置</span>
+                    <span class="info-value" id="posDisplay">—</span>
+                </span>
+                <span class="info-item">
+                    <span class="info-tag">📦 元素</span>
+                    <span class="info-value highlight-text" id="elemDisplay">—</span>
+                </span>
+                <span class="status-badge" id="statusBadge">就绪</span>
+            </div>
+        </div>
+
+        <!-- ===== 教学提示 ===== -->
+        <div class="teaching-tip" id="teachingTip">
+            <span class="tip-icon">💡</span>
+            <span class="tip-text">点击方阵中的任意格子，右侧数组会同步高亮对应的元素</span>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        //  配置
+        // ================================================================
+        const ROWS = 5;
+        const COLS = 5;
+
+        // 每行颜色（低饱和度，严肃风格）
+        const ROW_COLORS = [
+            ['#fecaca', '#fca5a5', '#f87171', '#ef4444', '#dc2626'], // 红
+            ['#fde68a', '#fcd34d', '#fbbf24', '#f59e0b', '#d97706'], // 橙黄
+            ['#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#059669'], // 绿
+            ['#93c5fd', '#60a5fa', '#3b82f6', '#2563eb', '#1d4ed8'], // 蓝
+            ['#c4b5fd', '#a78bfa', '#8b5cf6', '#7c3aed', '#6d28d9'], // 紫
+        ];
+
+        // 每行底色（数组用，更浅）
+        const ROW_BG = [
+            '#fef2f2', '#fffbeb', '#f0fdf4', '#eff6ff', '#f5f3ff'
+        ];
+
+        // ================================================================
+        //  状态
+        // ================================================================
+        let state = {
+            activeRow: -1,
+            activeCol: -1,
+            demoRunning: false,
+            demoPaused: false,
+            demoInterval: null,
+            demoIndex: 0,
+            demoTotal: ROWS * COLS,
+        };
+
+        // ================================================================
+        //  DOM 引用
+        // ================================================================
+        const matrixGrid = document.getElementById('matrixGrid');
+        const arrayGrid = document.getElementById('arrayGrid');
+        const matrixColLabels = document.getElementById('matrixColLabels');
+        const matrixRowLabels = document.getElementById('matrixRowLabels');
+        const arrayColLabels = document.getElementById('arrayColLabels');
+        const arrayRowLabels = document.getElementById('arrayRowLabels');
+        const posDisplay = document.getElementById('posDisplay');
+        const elemDisplay = document.getElementById('elemDisplay');
+        const statusBadge = document.getElementById('statusBadge');
+        const teachingTip = document.getElementById('teachingTip');
+
+        const btnDemo = document.getElementById('btnDemo');
+        const btnPause = document.getElementById('btnPause');
+        const btnReset = document.getElementById('btnReset');
+
+        let matrixCells = [];
+        let arrayCells = [];
+
+        // ================================================================
+        //  初始化
+        // ================================================================
+        function initGrids() {
+            // 列索引
+            const colHTML = Array.from({ length: COLS }, (_, j) =>
+                `<div class="col-label">${j}</div>`
+            ).join('');
+            matrixColLabels.innerHTML = `<div class="corner"></div>${colHTML}`;
+            arrayColLabels.innerHTML = `<div class="corner"></div>${colHTML}`;
+
+            // 行索引
+            const rowHTML = Array.from({ length: ROWS }, (_, i) =>
+                `<div class="row-label">${i}</div>`
+            ).join('');
+            matrixRowLabels.innerHTML = rowHTML;
+            arrayRowLabels.innerHTML = rowHTML;
+
+            // 方阵网格
+            matrixGrid.innerHTML = '';
+            matrixCells = [];
+            for (let i = 0; i < ROWS; i++) {
+                for (let j = 0; j < COLS; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    const color = ROW_COLORS[i][j % COLS];
+                    cell.style.background = color;
+                    cell.innerHTML = `
+                        <span class="icon">●</span>
+                        <span class="coord">(${i},${j})</span>
+                        <span class="cell-index-hint">a[${i}][${j}]</span>
+                    `;
+                    cell.addEventListener('click', () => onCellClick(i, j));
+                    cell.addEventListener('mouseenter', () => onCellHover(i, j, true));
+                    cell.addEventListener('mouseleave', () => onCellHover(i, j, false));
+                    matrixGrid.appendChild(cell);
+                    matrixCells.push(cell);
+                }
+            }
+
+            // 数组网格
+            arrayGrid.innerHTML = '';
+            arrayCells = [];
+            for (let i = 0; i < ROWS; i++) {
+                for (let j = 0; j < COLS; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'array-cell';
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.style.background = ROW_BG[i % ROW_BG.length];
+                    cell.innerHTML = `
+                        <span class="arr-val">a[${i}][${j}]</span>
+                        <span class="arr-hint">(${i},${j})</span>
+                    `;
+                    arrayGrid.appendChild(cell);
+                    arrayCells.push(cell);
+                }
+            }
+
+            clearHighlights();
+            updateInfo(-1, -1);
+            updateTip('default');
+        }
+
+        // ================================================================
+        //  交互
+        // ================================================================
+        function onCellClick(row, col) {
+            if (state.demoRunning && !state.demoPaused) {
+                pauseDemo();
+            }
+            setActive(row, col);
+            updateTip('click', row, col);
+        }
+
+        function onCellHover(row, col, entering) {
+            if (state.activeRow >= 0 && state.activeCol >= 0) return;
+            if (state.demoRunning) return;
+            const idx = row * COLS + col;
+            if (entering) {
+                arrayCells[idx].classList.add('preview');
+            } else {
+                arrayCells[idx].classList.remove('preview');
+            }
+        }
+
+        function setActive(row, col) {
+            clearHighlights();
+            state.activeRow = row;
+            state.activeCol = col;
+            if (row < 0 || col < 0) {
+                updateInfo(-1, -1);
+                return;
+            }
+            const idx = row * COLS + col;
+            matrixCells[idx].classList.add('active');
+            arrayCells[idx].classList.add('highlight');
+            updateInfo(row, col);
+        }
+
+        function clearHighlights() {
+            matrixCells.forEach(c => c.classList.remove('active'));
+            arrayCells.forEach(c => c.classList.remove('highlight', 'preview'));
+            state.activeRow = -1;
+            state.activeCol = -1;
+        }
+
+        function updateInfo(row, col) {
+            if (row < 0 || col < 0) {
+                posDisplay.textContent = '—';
+                elemDisplay.textContent = '—';
+                return;
+            }
+            posDisplay.textContent = `(${row}, ${col})`;
+            elemDisplay.textContent = `a[${row}][${col}]`;
+        }
+
+        function updateTip(type, row, col) {
+            const tipIcon = document.querySelector('.teaching-tip .tip-icon');
+            const tipText = document.querySelector('.teaching-tip .tip-text');
+
+            if (type === 'default') {
+                tipIcon.textContent = '💡';
+                tipText.innerHTML = '点击方阵中的任意格子，右侧数组会同步高亮对应的元素';
+            } else if (type === 'click') {
+                tipIcon.textContent = '🎯';
+                tipText.innerHTML =
+                    `选中 <span class="tip-highlight">方阵 (${row},${col})</span>  ⟷  <span class="tip-highlight">数组 a[${row}][${col}]</span> —— 一一对应`;
+            } else if (type === 'demo') {
+                tipIcon.textContent = '🔄';
+                tipText.innerHTML = '自动遍历：依次展示方阵位置与数组元素的对应关系';
+            } else if (type === 'demo_pause') {
+                tipIcon.textContent = '⏸️';
+                tipText.innerHTML = '演示已暂停，点击「继续」恢复遍历';
+            } else if (type === 'demo_done') {
+                tipIcon.textContent = '✅';
+                tipText.innerHTML = '演示完成。所有位置已遍历，方阵与数组结构完全对应。';
+            }
+        }
+
+        function updateStatus(text, isRunning = false) {
+            statusBadge.textContent = text;
+            statusBadge.className = 'status-badge' + (isRunning ? ' running' : '');
+        }
+
+        // ================================================================
+        //  自动演示（严肃版：无脉冲，仅切换高亮）
+        // ================================================================
+        function startDemo() {
+            if (state.demoRunning && !state.demoPaused) return;
+            if (state.demoRunning && state.demoPaused) {
+                resumeDemo();
+                return;
+            }
+
+            clearHighlights();
+            state.demoRunning = true;
+            state.demoPaused = false;
+            state.demoIndex = 0;
+
+            btnDemo.textContent = '⏹ 停止';
+            btnDemo.className = 'btn btn-danger';
+            btnPause.disabled = false;
+            btnPause.textContent = '⏸ 暂停';
+            btnReset.disabled = true;
+
+            updateStatus('演示中', true);
+            updateTip('demo');
+
+            if (state.demoInterval) {
+                clearInterval(state.demoInterval);
+                state.demoInterval = null;
+            }
+
+            showDemoStep(0);
+
+            state.demoInterval = setInterval(() => {
+                if (state.demoPaused) return;
+                const next = state.demoIndex + 1;
+                if (next >= state.demoTotal) {
+                    stopDemo(true);
+                    return;
+                }
+                state.demoIndex = next;
+                showDemoStep(next);
+            }, 1000);
+        }
+
+        function showDemoStep(index) {
+            const row = Math.floor(index / COLS);
+            const col = index % COLS;
+
+            matrixCells.forEach(c => c.classList.remove('active'));
+            arrayCells.forEach(c => c.classList.remove('highlight'));
+
+            const idx = row * COLS + col;
+            matrixCells[idx].classList.add('active');
+            arrayCells[idx].classList.add('highlight');
+
+            updateInfo(row, col);
+
+            const tipText = document.querySelector('.teaching-tip .tip-text');
+            tipText.innerHTML =
+                `🔄 遍历中：方阵 <span class="tip-highlight">(${row},${col})</span>  ⟷  数组 <span class="tip-highlight">a[${row}][${col}]</span>  (${index+1}/${state.demoTotal})`;
+        }
+
+        function pauseDemo() {
+            if (!state.demoRunning || state.demoPaused) return;
+            state.demoPaused = true;
+            btnPause.textContent = '▶ 继续';
+            btnPause.className = 'btn btn-success';
+            updateStatus('已暂停');
+            updateTip('demo_pause');
+        }
+
+        function resumeDemo() {
+            if (!state.demoRunning || !state.demoPaused) return;
+            state.demoPaused = false;
+            btnPause.textContent = '⏸ 暂停';
+            btnPause.className = 'btn btn-warning';
+            updateStatus('演示中', true);
+            updateTip('demo');
+            showDemoStep(state.demoIndex);
+        }
+
+        function stopDemo(completed = false) {
+            if (state.demoInterval) {
+                clearInterval(state.demoInterval);
+                state.demoInterval = null;
+            }
+            state.demoRunning = false;
+            state.demoPaused = false;
+
+            btnDemo.textContent = '▶ 自动演示';
+            btnDemo.className = 'btn btn-success';
+            btnPause.disabled = true;
+            btnPause.textContent = '⏸ 暂停';
+            btnPause.className = 'btn btn-warning';
+            btnReset.disabled = false;
+
+            if (completed) {
+                updateStatus('演示完成');
+                updateTip('demo_done');
+            } else {
+                clearHighlights();
+                updateInfo(-1, -1);
+                updateStatus('就绪');
+                updateTip('default');
+            }
+        }
+
+        function resetAll() {
+            if (state.demoRunning) {
+                if (state.demoInterval) {
+                    clearInterval(state.demoInterval);
+                    state.demoInterval = null;
+                }
+                state.demoRunning = false;
+                state.demoPaused = false;
+                btnDemo.textContent = '▶ 自动演示';
+                btnDemo.className = 'btn btn-success';
+                btnPause.disabled = true;
+                btnPause.textContent = '⏸ 暂停';
+                btnPause.className = 'btn btn-warning';
+                btnReset.disabled = false;
+            }
+            clearHighlights();
+            updateInfo(-1, -1);
+            updateStatus('就绪');
+            updateTip('default');
+            state.demoIndex = 0;
+        }
+
+        // ================================================================
+        //  事件绑定
+        // ================================================================
+        btnDemo.addEventListener('click', () => {
+            if (state.demoRunning && !state.demoPaused) {
+                stopDemo(false);
+            } else if (state.demoRunning && state.demoPaused) {
+                resumeDemo();
+            } else {
+                startDemo();
+            }
+        });
+
+        btnPause.addEventListener('click', () => {
+            if (!state.demoRunning) return;
+            if (state.demoPaused) {
+                resumeDemo();
+            } else {
+                pauseDemo();
+            }
+        });
+
+        btnReset.addEventListener('click', resetAll);
+
+        // ================================================================
+        //  启动
+        // ================================================================
+        initGrids();
+
+        // 默认选中 (0,0)
+        setTimeout(() => {
+            onCellClick(0, 0);
+        }, 300);
+
+        console.log('二维数组 · 方阵映射教学演示 (严肃风格)');
+    </script>
+
+</body>
+</html>

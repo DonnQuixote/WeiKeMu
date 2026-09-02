@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>选择结构 · 成绩奖励机制 · PPT展示</title>
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+    
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 36px 30px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #dce2e9;
+        }
+    
+        /* ===== 标题区 ===== */
+        .header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 14px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+    
+        .title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+        .title .accent {
+            color: #2563eb;
+        }
+    
+        .badge {
+            font-size: 14px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 18px;
+            border-radius: 40px;
+            border: 1px solid #93c5fd;
+        }
+    
+        .subtitle {
+            font-size: 16px;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #2563eb;
+            margin-top: 12px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .subtitle .hl {
+            background: #fef9c3;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+    
+        /* ===== 主体：左右两栏 ===== */
+        .split-grid {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+            margin: 20px 0 8px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            background: #fafcff;
+        }
+    
+        /* ---- 左栏：代码 ---- */
+        .left-panel {
+            flex: 1 1 52%;
+            padding: 20px 20px 24px;
+            background: #fafcff;
+            border-right: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .panel-title .icon {
+            font-size: 22px;
+        }
+        .panel-title .tag {
+            font-size: 12px;
+            font-weight: 500;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0 14px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            margin-left: auto;
+        }
+        .panel-title .tag-blue {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+    
+        /* ---- 代码块 ---- */
+        .code-block {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 18px 20px 16px;
+            font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #d4d4d4;
+            overflow-x: auto;
+            flex: 1;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+        }
+    
+        .code-block .line-num {
+            display: inline-block;
+            width: 24px;
+            color: #858585;
+            user-select: none;
+            margin-right: 12px;
+            text-align: right;
+        }
+    
+        .code-block .kw {
+            color: #569cd6;
+        }
+        .code-block .func {
+            color: #dcdcaa;
+        }
+        .code-block .str {
+            color: #ce9178;
+        }
+        .code-block .num {
+            color: #b5cea8;
+        }
+        .code-block .cmt {
+            color: #6a9955;
+            font-style: italic;
+        }
+        .code-block .op {
+            color: #d4d4d4;
+        }
+        .code-block .br {
+            color: #d4d4d4;
+        }
+    
+        /* ---- 右栏：输入/输出 ---- */
+        .right-panel {
+            flex: 1 1 48%;
+            padding: 20px 20px 24px;
+            background: #fafcff;
+            display: flex;
+            flex-direction: column;
+        }
+    
+        .io-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            flex: 1;
+            align-content: start;
+        }
+    
+        /* ---- 输入输出卡片 ---- */
+        .io-card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.2s;
+        }
+        .io-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+    
+        .io-card .io-header {
+            background: #f1f5f9;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .io-card .io-header .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .io-card .io-header .dot.green {
+            background: #22c55e;
+        }
+        .io-card .io-header .dot.red {
+            background: #ef4444;
+        }
+        .io-card .io-header .dot.yellow {
+            background: #eab308;
+        }
+        .io-card .io-header .dot.blue {
+            background: #3b82f6;
+        }
+    
+        .io-card .io-body {
+            padding: 10px 14px 12px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #0f172a;
+        }
+    
+        .io-card .io-body .io-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .io-card .io-body .io-line .io-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #94a3b8;
+            min-width: 36px;
+        }
+        .io-card .io-body .io-line .io-input {
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .io-card .io-body .io-line .io-output {
+            color: #0f172a;
+            font-weight: 500;
+        }
+        .io-card .io-body .io-line .io-arrow {
+            color: #94a3b8;
+            margin: 0 2px;
+        }
+    
+        .io-card .io-body .divider {
+            border-top: 1px dashed #e2e8f0;
+            margin: 6px 0;
+        }
+    
+        /* ---- 底部对比总结 ---- */
+        .summary {
+            margin-top: 22px;
+            padding: 14px 24px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px 30px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+        .summary .item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .summary .item .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .summary .item .label {
+            font-weight: 500;
+        }
+        .summary .item .value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .summary .divider-dot {
+            color: #cbd5e1;
+            font-size: 20px;
+        }
+    
+        /* ===== 响应式 ===== */
+        @media (max-width: 860px) {
+            .container {
+                padding: 20px 16px;
+                border-radius: 12px;
+            }
+            .split-grid {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: 2px dashed #cbd5e1;
+                padding: 16px;
+            }
+            .right-panel {
+                padding: 16px;
+            }
+            .title {
+                font-size: 22px;
+            }
+            .subtitle {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+            .io-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .code-block {
+                font-size: 13px;
+                padding: 14px 16px;
+            }
+            .summary {
+                font-size: 13px;
+                gap: 8px 16px;
+                padding: 10px 16px;
+                flex-direction: column;
+            }
+            .summary .divider-dot {
+                display: none;
+            }
+        }
+    
+        @media (max-width: 520px) {
+            .container {
+                padding: 12px 8px;
+            }
+            .title {
+                font-size: 18px;
+            }
+            .subtitle {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+            .io-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            .code-block {
+                font-size: 12px;
+                padding: 10px 12px;
+                line-height: 1.5;
+            }
+            .code-block .line-num {
+                width: 18px;
+                margin-right: 6px;
+                font-size: 11px;
+            }
+            .panel-title {
+                font-size: 16px;
+            }
+            .io-card .io-body {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+            .summary {
+                font-size: 12px;
+                padding: 8px 12px;
+                gap: 4px;
+            }
+        }
+    
+        /* ===== 打印优化 ===== */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0.2in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+            }
+            .split-grid {
+                border-color: #ccc;
+            }
+            .left-panel {
+                border-right-color: #ccc;
+            }
+            .code-block {
+                background: #f8f8f8;
+                color: #222;
+                border: 1px solid #ccc;
+                box-shadow: none;
+            }
+            .code-block .kw {
+                color: #0000cc;
+            }
+            .code-block .func {
+                color: #795e26;
+            }
+            .code-block .str {
+                color: #a31515;
+            }
+            .code-block .num {
+                color: #098658;
+            }
+            .code-block .cmt {
+                color: #008000;
+            }
+            .code-block .line-num {
+                color: #999;
+            }
+            .io-card {
+                border-color: #ccc;
+                box-shadow: none;
+            }
+            .io-card .io-header {
+                background: #f4f4f4;
+                border-color: #ccc;
+            }
+            .summary {
+                border-color: #ccc;
+                background: #f8fafc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    
+        <!-- ===== 标题区 ===== -->
+        <div class="header">
+            <span class="title">选择结构 · <span class="accent">成绩奖励</span> 机制</span>
+            <span class="badge">if-else if 链</span>
+        </div>
+    
+        <div class="subtitle">
+            <strong>案例场景</strong>：根据学生成绩（整数）判断奖励等级。<br />
+            <span class="hl">≥ 90</span> 获得三次游戏机会 &nbsp;|&nbsp; <span class="hl">≥ 85</span> 获得两次 &nbsp;|&nbsp; <span class="hl">≥ 80</span> 获得一次 &nbsp;|&nbsp; <span class="hl">&lt; 80</span> 无奖励
+        </div>
+    
+        <!-- ===== 主体：左右两栏 ===== -->
+        <div class="split-grid">
+    
+            <!-- ======== 左栏：代码 ======== -->
+            <div class="left-panel">
+                <div class="panel-title">
+                    <span class="icon">📄</span> C 代码实现
+                    <span class="tag tag-blue">选择结构</span>
+                </div>
+    
+                <div class="code-block">
+                    <pre><span class="line-num">1</span><span class="kw">        int</span> <span class="func">main</span>() <span class="br">{</span>
+                    <span class="line-num">2</span>    <span class="kw">int</span> grade = <span class="num">0</span>;
+                    <span class="line-num">3</span>    <span class="func">printf</span>(<span class="str">"请输入小明成绩: \n"</span>);
+                    <span class="line-num">4</span>    <span class="func">scanf</span>(<span class="str">"%d"</span>, &amp;grade);
+                    <span class="line-num">5</span>
+                    <span class="line-num">6</span>    <span class="kw">if</span> (grade >= <span class="num">90</span>) <span class="br">{</span>
+                    <span class="line-num">7</span>        <span class="func">printf</span>(<span class="str">"获得购买三次游戏机会"</span>);
+                    <span class="line-num">8</span>    <span class="br">}</span> <span class="kw">else if</span> (grade >= <span class="num">85</span>) <span class="br">{</span>
+                    <span class="line-num">9</span>        <span class="func">printf</span>(<span class="str">"获得购买两次游戏机会"</span>);
+                    <span class="line-num">10</span>   <span class="br">}</span> <span class="kw">else if</span> (grade >= <span class="num">80</span>) <span class="br">{</span>
+                    <span class="line-num">11</span>       <span class="func">printf</span>(<span class="str">"获得购买一次游戏机会"</span>);
+                    <span class="line-num">12</span>   <span class="br">}</span> <span class="kw">else</span> <span class="br">{</span>
+                    <span class="line-num">13</span>       <span class="func">printf</span>(<span class="str">"没有获得奖励"</span>);
+                    <span class="line-num">14</span>   <span class="br">}</span>
+                    <span class="line-num">15</span>   <span class="kw">return</span> <span class="num">0</span>;
+                    <span class="line-num">16</span><span class="br">}</span></pre>
+                </div>
+    
+                <!-- 代码说明 -->
+                <div style="margin-top:12px; font-size:14px; color:#64748b; display:flex; gap:16px; flex-wrap:wrap; border-top:1px solid #e2e8f0; padding-top:12px;">
+                    <span>🔹 <strong>多分支选择</strong>：if-else if 链</span>
+                    <span>🔹 <strong>条件判断</strong>：自上而下依次求值</span>
+                    <span>🔹 <strong>执行路径</strong>：仅命中第一个满足条件的分支</span>
+                </div>
+            </div>
+    
+            <!-- ======== 右栏：输入/输出 ======== -->
+            <div class="right-panel">
+                <div class="panel-title">
+                    <span class="icon">💻</span> 输入 / 输出
+                    <span class="tag">运行结果</span>
+                </div>
+    
+                <div class="io-grid">
+                    <!-- 卡片 1：输入 79 -->
+                    <div class="io-card">
+                        <div class="io-header">
+                            <span class="dot red"></span> 测试 1
+                        </div>
+                        <div class="io-body">
+                            <div class="io-line">
+                                <span class="io-label">输入</span>
+                                <span class="io-input">79</span>
+                            </div>
+                            <div class="io-line">
+                                <span class="io-label">输出</span>
+                                <span class="io-output">没有获得奖励</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div style="font-size:12px; color:#94a3b8; text-align:right;">
+                                条件不满足 → else
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- 卡片 2：输入 83 -->
+                    <div class="io-card">
+                        <div class="io-header">
+                            <span class="dot yellow"></span> 测试 2
+                        </div>
+                        <div class="io-body">
+                            <div class="io-line">
+                                <span class="io-label">输入</span>
+                                <span class="io-input">83</span>
+                            </div>
+                            <div class="io-line">
+                                <span class="io-label">输出</span>
+                                <span class="io-output">获得购买一次游戏机会</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div style="font-size:12px; color:#94a3b8; text-align:right;">
+                                80 ≤ 83 &lt; 85 → 命中分支
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- 卡片 3：输入 85 -->
+                    <div class="io-card">
+                        <div class="io-header">
+                            <span class="dot blue"></span> 测试 3
+                        </div>
+                        <div class="io-body">
+                            <div class="io-line">
+                                <span class="io-label">输入</span>
+                                <span class="io-input">85</span>
+                            </div>
+                            <div class="io-line">
+                                <span class="io-label">输出</span>
+                                <span class="io-output">获得购买两次游戏机会</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div style="font-size:12px; color:#94a3b8; text-align:right;">
+                                85 ≤ 85 &lt; 90 → 命中分支
+                            </div>
+                        </div>
+                    </div>
+    
+                    <!-- 卡片 4：输入 91 -->
+                    <div class="io-card">
+                        <div class="io-header">
+                            <span class="dot green"></span> 测试 4
+                        </div>
+                        <div class="io-body">
+                            <div class="io-line">
+                                <span class="io-label">输入</span>
+                                <span class="io-input">91</span>
+                            </div>
+                            <div class="io-line">
+                                <span class="io-label">输出</span>
+                                <span class="io-output">获得购买三次游戏机会</span>
+                            </div>
+                            <div class="divider"></div>
+                            <div style="font-size:12px; color:#94a3b8; text-align:right;">
+                                91 ≥ 90 → 命中分支
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- 执行路径说明 -->
+                <div style="margin-top:14px; font-size:14px; color:#64748b; display:flex; gap:16px; flex-wrap:wrap; border-top:1px solid #e2e8f0; padding-top:12px; justify-content:center;">
+                    <span>⬅️ 左侧代码与右侧结果一一对应</span>
+                    <span>• 每个输入仅执行一条分支</span>
+                    <span>• 条件判断顺序决定输出</span>
+                </div>
+            </div>
+    
+        </div>
+    
+        <!-- ===== 底部总结 ===== -->
+        <div class="summary">
+            <span class="item">
+                <span class="dot" style="background:#2563eb;"></span>
+                <span class="label">选择结构核心：</span>
+                <span class="value">根据条件「选择」执行路径</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#d97706;"></span>
+                <span class="label">与顺序结构区别：</span>
+                <span class="value">存在分支，非单一线性执行</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#059669;"></span>
+                <span class="label">独特之处：</span>
+                <span class="value">程序具备「判断」与「决策」能力</span>
+            </span>
+        </div>
+    
+    </div>
+
+</body>
+</html>

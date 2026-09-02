@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>队列 · 食堂排队类比 · 教学图示</title>
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* ===== 画布 ===== */
+        .canvas {
+            max-width: 1200px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 32px 36px 28px;
+            box-shadow: 0 20px 50px -8px rgba(0, 0, 0, 0.12);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ===== 标题区 ===== */
+        .header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 1px;
+        }
+        .title .accent {
+            color: #2563eb;
+        }
+        .badge {
+            font-size: 16px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 20px;
+            border-radius: 40px;
+            border: 1px solid #93c5fd;
+        }
+        .subtitle {
+            font-size: 17px;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            margin-top: 12px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .subtitle .hl {
+            background: #fef9c3;
+            padding: 0 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .subtitle code {
+            background: #e2e8f0;
+            padding: 0 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        /* ===== 主体布局：左右两栏 ===== */
+        .main-grid {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+            margin: 20px 0 18px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            background: #fafcff;
+        }
+
+        /* ---- 左栏：食堂排队 ---- */
+        .left-panel {
+            flex: 1 1 50%;
+            padding: 24px 20px 20px;
+            background: linear-gradient(135deg, #fefcf5 0%, #f8fafc 100%);
+            border-right: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .panel-title .icon {
+            font-size: 26px;
+        }
+        .panel-title .tag {
+            font-size: 13px;
+            font-weight: 500;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0 14px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            margin-left: auto;
+        }
+
+        /* 排队场景 */
+        .queue-scene {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 20px 16px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .people-row {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+        .person {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #ffffff;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            flex-shrink: 0;
+            position: relative;
+        }
+        .person .p-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            margin-top: 2px;
+        }
+        .person .p-emoji {
+            font-size: 24px;
+            line-height: 1;
+        }
+        .person .p-index {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #0f172a;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        .scene-annotations {
+            width: 100%;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .scene-annotations .front {
+            color: #2563eb;
+        }
+        .scene-annotations .rear {
+            color: #d97706;
+        }
+        .scene-arrows {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 22px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .scene-arrows .front-arrow {
+            color: #2563eb;
+        }
+        .scene-arrows .rear-arrow {
+            color: #d97706;
+        }
+
+        /* ---- 中间分隔 ---- */
+        .divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            flex-shrink: 0;
+            background: #f8fafc;
+            padding: 8px 0;
+            gap: 6px;
+            border-right: 1px solid #e2e8f0;
+        }
+        .divider .line {
+            width: 2px;
+            flex: 1;
+            background: #cbd5e1;
+            min-height: 40px;
+        }
+        .divider .label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            text-align: center;
+            writing-mode: vertical-lr;
+            letter-spacing: 4px;
+            padding: 6px 4px;
+            background: #e2e8f0;
+            border-radius: 30px;
+        }
+        .divider .label .small {
+            font-weight: 400;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* ---- 右栏：队列数据结构 ---- */
+        .right-panel {
+            flex: 1 1 50%;
+            padding: 24px 20px 20px;
+            background: linear-gradient(135deg, #f5f9ff 0%, #fafcff 100%);
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-title .tag-blue {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+
+        .queue-structure {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 20px 16px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .queue-blocks {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: nowrap;
+        }
+        .q-block {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            flex-shrink: 0;
+            background: #e2e8f0;
+            position: relative;
+        }
+        .q-block .q-val {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+        }
+        .q-block .q-idx {
+            font-size: 11px;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.25);
+            margin-top: 2px;
+        }
+
+        .queue-annotations {
+            width: 100%;
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .queue-annotations .front {
+            color: #2563eb;
+        }
+        .queue-annotations .rear {
+            color: #d97706;
+        }
+        .queue-arrows {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 22px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+        .queue-arrows .front-arrow {
+            color: #2563eb;
+        }
+        .queue-arrows .rear-arrow {
+            color: #d97706;
+        }
+
+        /* ===== 底部类比总结 ===== */
+        .summary {
+            margin-top: 20px;
+            padding: 16px 24px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px 40px;
+            font-size: 16px;
+            color: #1e293b;
+        }
+        .summary .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .summary .item .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .summary .item .label {
+            font-weight: 500;
+        }
+        .summary .item .value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .summary .divider-dot {
+            color: #cbd5e1;
+            font-size: 24px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .canvas {
+                padding: 20px 16px;
+            }
+            .main-grid {
+                flex-direction: column;
+                border-radius: 12px;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: 2px dashed #cbd5e1;
+                padding: 18px 16px;
+            }
+            .right-panel {
+                padding: 18px 16px;
+            }
+            .divider {
+                width: 100%;
+                height: 40px;
+                flex-direction: row;
+                padding: 4px 0;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+                border-top: 1px solid #e2e8f0;
+            }
+            .divider .line {
+                width: 40px;
+                height: 2px;
+                min-height: 0;
+                flex: 0 0 auto;
+            }
+            .divider .label {
+                writing-mode: horizontal-tb;
+                letter-spacing: 2px;
+                padding: 2px 16px;
+            }
+            .title {
+                font-size: 26px;
+            }
+            .person {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+            .person .p-emoji {
+                font-size: 20px;
+            }
+            .person .p-label {
+                font-size: 10px;
+            }
+            .q-block {
+                width: 50px;
+                height: 50px;
+                font-size: 16px;
+            }
+            .q-block .q-val {
+                font-size: 16px;
+            }
+            .summary {
+                font-size: 14px;
+                gap: 12px 24px;
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .canvas {
+                padding: 12px 8px;
+                border-radius: 16px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 14px;
+                padding: 10px 14px;
+            }
+            .person {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            .person .p-emoji {
+                font-size: 16px;
+            }
+            .person .p-index {
+                width: 18px;
+                height: 18px;
+                font-size: 9px;
+                top: -6px;
+                right: -6px;
+            }
+            .q-block {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            .q-block .q-val {
+                font-size: 14px;
+            }
+            .q-block .q-idx {
+                font-size: 8px;
+            }
+            .panel-title {
+                font-size: 16px;
+            }
+            .scene-annotations,
+            .queue-annotations {
+                font-size: 12px;
+            }
+            .scene-arrows,
+            .queue-arrows {
+                font-size: 16px;
+            }
+            .summary {
+                font-size: 12px;
+                flex-direction: column;
+                gap: 6px;
+            }
+            .summary .divider-dot {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <!-- ===== 标题 ===== -->
+        <div class="header">
+            <span class="title">📋 队列 · <span class="accent">食堂排队</span> 类比</span>
+            <span class="badge">先入先出 FIFO</span>
+        </div>
+        <div class="subtitle">
+            <strong>类比引入</strong>：食堂排队打饭时，<span class="hl">先来的人先打饭</span>，后来的人排在队尾。
+            这种 <span class="hl">先入先出 (FIFO)</span> 的规则，正是 <strong>队列 (Queue)</strong> 数据结构的核心特征。
+            左侧展示食堂排队场景，右侧对应队列的存储结构，一一对照理解。
+        </div>
+
+        <!-- ===== 主体 ===== -->
+        <div class="main-grid">
+            <!-- 左栏：食堂排队 -->
+            <div class="left-panel">
+                <div class="panel-title">
+                    <span class="icon">🍽️</span> 食堂排队
+                    <span class="tag">现实场景</span>
+                </div>
+                <div class="queue-scene">
+                    <div class="people-row">
+                        <!-- 人物：用不同颜色和序号表示排队顺序 -->
+                        <div class="person" style="background:#2563eb;">
+                            <span class="p-emoji">👤</span>
+                            <span class="p-label">1</span>
+                            <span class="p-index">0</span>
+                        </div>
+                        <div class="person" style="background:#3b82f6;">
+                            <span class="p-emoji">🧑</span>
+                            <span class="p-label">2</span>
+                            <span class="p-index">1</span>
+                        </div>
+                        <div class="person" style="background:#60a5fa;">
+                            <span class="p-emoji">👨</span>
+                            <span class="p-label">3</span>
+                            <span class="p-index">2</span>
+                        </div>
+                        <div class="person" style="background:#93c5fd;">
+                            <span class="p-emoji">👩</span>
+                            <span class="p-label">4</span>
+                            <span class="p-index">3</span>
+                        </div>
+                        <div class="person" style="background:#d97706;">
+                            <span class="p-emoji">🧑‍🦰</span>
+                            <span class="p-label">5</span>
+                            <span class="p-index">4</span>
+                        </div>
+                    </div>
+                    <div class="scene-annotations">
+                        <span class="front">⬅ 队首 (先到)</span>
+                        <span class="rear">队尾 (后到) ➡</span>
+                    </div>
+                    <div class="scene-arrows">
+                        <span class="front-arrow">⏏ 出队 (离开)</span>
+                        <span class="rear-arrow">⏎ 入队 (加入)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分隔 -->
+            <div class="divider">
+                <div class="line"></div>
+                <div class="label">
+                    类比<br /><span class="small">⟷</span>
+                </div>
+                <div class="line"></div>
+            </div>
+
+            <!-- 右栏：队列数据结构 -->
+            <div class="right-panel">
+                <div class="panel-title">
+                    <span class="icon">📊</span> 队列 (Queue)
+                    <span class="tag tag-blue">数据结构</span>
+                </div>
+                <div class="queue-structure">
+                    <div class="queue-blocks">
+                        <div class="q-block" style="background:#2563eb30; border-color:#2563eb;">
+                            <span class="q-val">1</span>
+                            <span class="q-idx">[0]</span>
+                        </div>
+                        <div class="q-block" style="background:#3b82f630; border-color:#3b82f6;">
+                            <span class="q-val">2</span>
+                            <span class="q-idx">[1]</span>
+                        </div>
+                        <div class="q-block" style="background:#60a5fa30; border-color:#60a5fa;">
+                            <span class="q-val">3</span>
+                            <span class="q-idx">[2]</span>
+                        </div>
+                        <div class="q-block" style="background:#93c5fd30; border-color:#93c5fd;">
+                            <span class="q-val">4</span>
+                            <span class="q-idx">[3]</span>
+                        </div>
+                        <div class="q-block" style="background:#d9770630; border-color:#d97706;">
+                            <span class="q-val">5</span>
+                            <span class="q-idx">[4]</span>
+                        </div>
+                    </div>
+                    <div class="queue-annotations">
+                        <span class="front">⬅ front (队首)</span>
+                        <span class="rear">rear (队尾) ➡</span>
+                    </div>
+                    <div class="queue-arrows">
+                        <span class="front-arrow">⏏ dequeue</span>
+                        <span class="rear-arrow">⏎ enqueue</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 底部总结 ===== -->
+        <div class="summary">
+            <span class="item">
+                <span class="dot" style="background:#2563eb;"></span>
+                <span class="label">先入先出 (FIFO)：</span>
+                <span class="value">先排队的人先打饭 ⟷ 先入队的元素先出队</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#d97706;"></span>
+                <span class="label">操作对应：</span>
+                <span class="value">入队 ⟷ 站到队尾 &nbsp;|&nbsp; 出队 ⟷ 队首离开</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#059669;"></span>
+                <span class="label">存储结构：</span>
+                <span class="value">线性表，一端插入 (rear)，一端删除 (front)</span>
+            </span>
+        </div>
+    </div>
+
+</body>
+</html>

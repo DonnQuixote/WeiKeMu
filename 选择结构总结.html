@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>选择结构 · 课程总结 · PPT展示</title>
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 1150px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 34px 38px 30px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #dce2e9;
+        }
+
+        /* ===== 标题区 ===== */
+        .header {
+            border-bottom: 3px solid #1e40af;
+            padding-bottom: 14px;
+            margin-bottom: 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+        .title .accent {
+            color: #1e40af;
+        }
+
+        .badge {
+            font-size: 14px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 20px;
+            border-radius: 40px;
+            border: 1px solid #93c5fd;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border-left: 5px solid #1e40af;
+            margin-top: 12px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+        .subtitle .hl {
+            background: #fef9c3;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        /* ===== 主体网格 ===== */
+        .summary-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin: 18px 0 12px;
+        }
+
+        /* --- 第一行：What / Why / Where / How --- */
+        .row-w4h {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .w4h-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 18px 16px 16px;
+            transition: box-shadow 0.2s;
+        }
+        .w4h-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .w4h-card .w4h-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .w4h-card .w4h-title .icon {
+            font-size: 22px;
+        }
+        .w4h-card .w4h-title .tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0 10px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            margin-left: auto;
+        }
+
+        .w4h-card .w4h-body {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+        .w4h-card .w4h-body .highlight {
+            font-weight: 600;
+            color: #1e40af;
+        }
+        .w4h-card .w4h-body .list-item {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .w4h-card .w4h-body .list-item .dot {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        /* --- 第二行：嵌套模式 + 条件优先级 --- */
+        .row-nesting-priority {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .np-card {
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            padding: 18px 20px 18px;
+        }
+
+        .np-card .np-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+        .np-card .np-title .icon {
+            font-size: 22px;
+        }
+        .np-card .np-title .tag {
+            font-size: 12px;
+            font-weight: 500;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0 14px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            margin-left: auto;
+        }
+
+        .np-card .np-body {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+        .np-card .np-body .code-inline {
+            background: #e2e8f0;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1e40af;
+        }
+        .np-card .np-body .strong {
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .np-card .np-body .note {
+            background: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-top: 6px;
+            border-left: 3px solid #94a3b8;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* --- 第三行：拓展（Extension） --- */
+        .row-extension {
+            background: #f1f5f9;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            padding: 18px 24px 20px;
+            border-left: 6px solid #1e40af;
+            margin-top: 4px;
+        }
+
+        .extension-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .extension-title .icon {
+            font-size: 24px;
+        }
+        .extension-title .badge-ext {
+            font-size: 13px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 0 16px;
+            border-radius: 30px;
+            border: 1px solid #93c5fd;
+        }
+
+        .extension-body {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 24px 40px;
+        }
+
+        .ext-item {
+            flex: 1 1 200px;
+        }
+        .ext-item .ext-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e40af;
+            display: block;
+            margin-bottom: 4px;
+            letter-spacing: 0.3px;
+        }
+        .ext-item .ext-desc {
+            font-size: 15px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .ext-item .ext-desc .code {
+            background: #e2e8f0;
+            padding: 0 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 14px;
+            color: #0f172a;
+        }
+        .ext-item .ext-desc .highlight-blue {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .ext-divider {
+            width: 2px;
+            background: #cbd5e1;
+            flex: 0 0 2px;
+            align-self: stretch;
+        }
+
+        /* ===== 底部总结 ===== */
+        .footer-note {
+            margin-top: 26px;
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px 30px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: #475569;
+        }
+        .footer-note .item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-note .item .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .container {
+                padding: 22px 18px;
+            }
+            .row-w4h {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .row-nesting-priority {
+                grid-template-columns: 1fr;
+            }
+            .title {
+                font-size: 26px;
+            }
+            .extension-body {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .ext-divider {
+                display: none;
+            }
+            .ext-item {
+                flex: 1 1 auto;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 14px 10px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .row-w4h {
+                grid-template-columns: 1fr;
+            }
+            .subtitle {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+            .w4h-card .w4h-title {
+                font-size: 16px;
+            }
+            .np-card .np-title {
+                font-size: 16px;
+            }
+            .extension-title {
+                font-size: 17px;
+            }
+            .w4h-card .w4h-body {
+                font-size: 14px;
+            }
+            .np-card .np-body {
+                font-size: 14px;
+            }
+            .ext-item .ext-desc {
+                font-size: 14px;
+            }
+            .footer-note {
+                font-size: 12px;
+                flex-direction: column;
+                gap: 4px;
+            }
+        }
+
+        /* ===== 打印优化 ===== */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0.2in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .w4h-card,
+            .np-card {
+                border-color: #ccc;
+                background: #fafafa;
+            }
+            .row-extension {
+                border-color: #ccc;
+                background: #f4f4f4;
+            }
+            .footer-note {
+                border-color: #ccc;
+                background: #fafafa;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 标题区 ===== -->
+        <div class="header">
+            <span class="title">选择结构 · <span class="accent">课程总结</span></span>
+            <span class="badge">核心回顾</span>
+        </div>
+
+        <div class="subtitle">
+            <strong>回顾要点</strong>：从 <span class="hl">What</span>（定义）、<span class="hl">Why</span>（原因）、<span class="hl">Where</span>（场景）、<span class="hl">How</span>（实现）四个维度系统梳理，同时深入探讨 <span class="hl">嵌套模式</span> 与 <span class="hl">条件优先级</span> 的底层逻辑。
+        </div>
+
+        <!-- ===== 主体网格 ===== -->
+        <div class="summary-grid">
+
+            <!-- ========== 第一行：What / Why / Where / How ========== -->
+            <div class="row-w4h">
+
+                <!-- What -->
+                <div class="w4h-card">
+                    <div class="w4h-title">
+                        <span class="icon">❓</span> What
+                        <span class="tag">定义</span>
+                    </div>
+                    <div class="w4h-body">
+                        <span class="highlight">选择结构</span>（Selection Structure）是一种程序控制结构，它根据 <span class="highlight">条件表达式</span> 的布尔值（真/假），<strong>选择</strong> 执行不同的语句块。
+                        <div class="list-item"><span class="dot">•</span> 核心：<strong>判断 + 分支</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 本质：程序具备 <span class="highlight">决策能力</span></div>
+                    </div>
+                </div>
+
+                <!-- Why -->
+                <div class="w4h-card">
+                    <div class="w4h-title">
+                        <span class="icon">💡</span> Why
+                        <span class="tag">必要性</span>
+                    </div>
+                    <div class="w4h-body">
+                        现实世界充满 <span class="highlight">条件与选择</span>。程序需要根据不同情况做出不同反应。
+                        <div class="list-item"><span class="dot">•</span> 处理 <strong>逻辑分支</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 实现 <strong>交互响应</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 避免顺序结构的 <strong>僵化</strong></div>
+                        <div style="margin-top:6px;font-size:13px;color:#64748b;">— 让代码“活”起来</div>
+                    </div>
+                </div>
+
+                <!-- Where -->
+                <div class="w4h-card">
+                    <div class="w4h-title">
+                        <span class="icon">📍</span> Where
+                        <span class="tag">应用场景</span>
+                    </div>
+                    <div class="w4h-body">
+                        凡是需要 <span class="highlight">条件判断</span> 的地方均可使用：
+                        <div class="list-item"><span class="dot">•</span> 用户 <strong>权限验证</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 数据 <strong>合法性校验</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 业务 <strong>多分支路由</strong></div>
+                        <div class="list-item"><span class="dot">•</span> 游戏 <strong>关卡判定</strong></div>
+                        <div style="margin-top:6px;font-size:13px;color:#64748b;">— 无处不在的逻辑分支</div>
+                    </div>
+                </div>
+
+                <!-- How -->
+                <div class="w4h-card">
+                    <div class="w4h-title">
+                        <span class="icon">⚙️</span> How
+                        <span class="tag">实现方式</span>
+                    </div>
+                    <div class="w4h-body">
+                        <span class="highlight">C 语言</span> 提供了三种主要形式：
+                        <div class="list-item"><span class="dot">①</span> <strong>if</strong> 单分支</div>
+                        <div class="list-item"><span class="dot">②</span> <strong>if-else</strong> 双分支</div>
+                        <div class="list-item"><span class="dot">③</span> <strong>if-else if</strong> 多分支</div>
+                        
+                        <div style="margin-top:6px;font-size:13px;color:#64748b;">— 灵活应对不同复杂度</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========== 第二行：嵌套模式 + 条件优先级 ========== -->
+            <div class="row-nesting-priority">
+
+                <!-- 嵌套模式 -->
+                <div class="np-card">
+                    <div class="np-title">
+                        <span class="icon">🔁</span> 嵌套模式
+                        <span class="tag">Nesting</span>
+                    </div>
+                    <div class="np-body">
+                        <div class="strong">定义：</div>
+                        在 <span class="highlight">一个选择结构内部</span> 包含另一个完整的 <span class="highlight">选择结构</span>。
+                        <div style="margin-top:8px; background:#f1f5f9; padding:6px 12px; border-radius:6px; font-family:'Courier New',monospace; font-size:14px; color:#0f172a;">
+                            if (条件A) {<br />
+                            &nbsp;&nbsp;&nbsp;&nbsp;if (条件B) { 语句块 }<br />
+                            }
+                        </div>
+                        <div style="margin-top:8px;">
+                            <span class="strong">关键点：</span>
+                            <div class="list-item"><span class="dot">•</span> 外层条件 <strong>先判断</strong></div>
+                            <div class="list-item"><span class="dot">•</span> 内层条件 <strong>仅在外层为真时</strong> 才执行</div>
+                            <div class="list-item"><span class="dot">•</span> 注意 <span class="highlight">代码缩进</span> 与 <span class="highlight">逻辑层次</span></div>
+                        </div>
+                        <div class="note">
+                            ⚠️ 深层嵌套会降低代码可读性，建议尽量 <strong>扁平化</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 条件优先级 -->
+                <div class="np-card">
+                    <div class="np-title">
+                        <span class="icon">⚖️</span> 条件优先级
+                        <span class="tag">Priority</span>
+                    </div>
+                    <div class="np-body">
+                        <div class="strong">核心原则：</div>
+                        在 <span class="highlight">if-else if</span> 链中，条件<strong>自上而下</strong>依次求值，<span class="highlight">一旦命中</span>，立即执行对应分支，<strong>忽略</strong>后续所有条件。
+                        <div style="margin-top:8px; background:#f1f5f9; padding:6px 12px; border-radius:6px; font-family:'Courier New',monospace; font-size:14px; color:#0f172a;">
+                            if (条件1) → 命中则跳过全部<br />
+                            else if (条件2) → 仅当条件1为假才执行<br />
+                            else → 所有条件为假时执行
+                        </div>
+                        <div style="margin-top:8px;">
+                            <span class="strong">设计建议：</span>
+                            <div class="list-item"><span class="dot">•</span> 将 <span class="highlight">范围较窄</span> 的条件放在前面</div>
+                            <div class="list-item"><span class="dot">•</span> 将 <span class="highlight">范围较宽</span> 的条件放在后面</div>
+                            <div class="list-item"><span class="dot">•</span> 避免条件之间的 <strong>逻辑重叠</strong></div>
+                        </div>
+                        <div class="note">
+                            💡 例：先判断 ≥90，再判断 ≥80，与先判断 ≥80 再判断 ≥90 的结果完全不同。
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ========== 第三行：拓展（Extension） ========== -->
+            <div class="row-extension">
+                <div class="extension-title">
+                    <span class="icon">🚀</span> 拓展延伸
+                    <span class="badge-ext">进阶思考</span>
+                </div>
+
+                <div class="extension-body">
+
+                    <!-- 拓展 1：三元运算符 -->
+                    <div class="ext-item">
+                        <span class="ext-label">📌 拓展 1：三元运算符 (?:)</span>
+                        <div class="ext-desc">
+                            选择结构的 <span class="highlight-blue">表达式形式</span>，适用于简单的“二选一”场景。
+                            <div style="background:#e2e8f0; padding:4px 10px; border-radius:4px; margin:4px 0; font-family:'Courier New',monospace; font-size:14px; color:#0f172a;">
+                                result = (条件) ? 值1 : 值2;
+                            </div>
+                            <div style="font-size:13px; color:#475569;">
+                                ✅ 优点：代码简洁<br />
+                                ❌ 缺点：嵌套后可读性急剧下降
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分隔线 -->
+                    <div class="ext-divider"></div>
+
+                    <!-- 拓展 2：switch-case 与 if-else 的选择 -->
+                    <div class="ext-item">
+                        <span class="ext-label">📌 拓展 2：switch-case vs if-else</span>
+                        <div class="ext-desc">
+                            两种多分支选择方式的 <span class="highlight-blue">适用场景</span> 差异：
+                            <div style="display:flex; flex-direction:column; gap:4px; margin-top:4px; font-size:14px;">
+                                <div style="display:flex; gap:8px; align-items:baseline;">
+                                    <span style="font-weight:600; color:#1e40af;">switch</span>
+                                    <span>：适用于 <strong>离散值</strong> 匹配（如枚举、字符）</span>
+                                </div>
+                                <div style="display:flex; gap:8px; align-items:baseline;">
+                                    <span style="font-weight:600; color:#d97706;">if-else</span>
+                                    <span>：适用于 <strong>范围判断</strong> 或 <strong>复杂逻辑</strong></span>
+                                </div>
+                            </div>
+                            <div style="font-size:13px; color:#475569; margin-top:4px;">
+                                💡 选择依据：可读性 + 执行效率 + 维护成本
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 分隔线 -->
+                    <div class="ext-divider"></div>
+
+                    <!-- 拓展 3：常见错误与防御 -->
+                    <div class="ext-item">
+                        <span class="ext-label">📌 拓展 3：常见错误与防御</span>
+                        <div class="ext-desc">
+                            <span class="highlight-blue">典型错误</span> 及避免策略：
+                            <div style="display:flex; flex-direction:column; gap:2px; margin-top:4px; font-size:14px;">
+                                <div>• <span style="font-weight:600;">悬挂 else (Dangling else)</span>：else 与最近的 if 匹配</div>
+                                <div>• <span style="font-weight:600;">= 与 == 混淆</span>：赋值误作相等判断</div>
+                                <div>• <span style="font-weight:600;">遗漏 break</span>：switch 中导致穿透</div>
+                            </div>
+                            <div style="font-size:13px; color:#475569; margin-top:4px;">
+                                ✅ 防御：显式使用 <span style="font-weight:600;">{ }</span> 界定分支，开启编译器警告。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== 底部总结 ===== -->
+        <div class="footer-note">
+            <span class="item"><span class="dot" style="background:#1e40af;"></span> 选择结构 = 判断 + 分支</span>
+            <span class="item"><span class="dot" style="background:#d97706;"></span> 嵌套时注意层次与优先级</span>
+            <span class="item"><span class="dot" style="background:#059669;"></span> 善用拓展知识优化代码质量</span>
+            <span class="item" style="color:#94a3b8;">— 让程序具备真正的“智能”</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

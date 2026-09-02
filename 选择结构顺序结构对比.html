@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>选择结构 · 顺序结构 · 对比图示</title>
+    <style>
+        /* ===== 全局重置 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, sans-serif;
+            background: #eef2f6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 34px 38px 30px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #dce2e9;
+        }
+
+        /* ===== 标题区 ===== */
+        .header {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 16px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .title {
+            font-size: 30px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+        .title .accent {
+            color: #2563eb;
+        }
+
+        .badge {
+            font-size: 15px;
+            font-weight: 600;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 20px;
+            border-radius: 40px;
+            border: 1px solid #93c5fd;
+        }
+
+        .subtitle {
+            font-size: 17px;
+            color: #1e293b;
+            background: #f8fafc;
+            padding: 14px 22px;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+            margin-top: 12px;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        .subtitle .hl {
+            background: #fef9c3;
+            padding: 0 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+        .subtitle .hl-blue {
+            background: #dbeafe;
+            padding: 0 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        /* ===== 主体：左右对比 ===== */
+        .compare-grid {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 0;
+            margin: 24px 0 20px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #e2e8f0;
+            background: #fafcff;
+        }
+
+        /* ---- 左栏：顺序结构 ---- */
+        .left-panel {
+            flex: 1 1 50%;
+            padding: 24px 20px 24px;
+            background: #fafcff;
+            border-right: 2px dashed #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .panel-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .panel-title .icon {
+            font-size: 24px;
+        }
+        .panel-title .tag {
+            font-size: 13px;
+            font-weight: 500;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0 16px;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            margin-left: 8px;
+        }
+        .panel-title .tag-blue {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+        .panel-title .tag-green {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        /* ---- 流程图容器 ---- */
+        .flowchart {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        /* 流程节点 */
+        .flow-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+            min-width: 120px;
+            text-align: center;
+            transition: all 0.2s;
+            border: 2px solid;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .flow-node .node-label {
+            font-size: 13px;
+            font-weight: 400;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* 节点类型 */
+        .node-start {
+            border-color: #2563eb;
+            background: #eff6ff;
+            border-radius: 30px;
+            padding: 8px 28px;
+            color: #1e40af;
+        }
+        .node-start .node-label {
+            color: #1e40af;
+        }
+
+        .node-process {
+            border-color: #94a3b8;
+            background: #f8fafc;
+        }
+        .node-process .node-label {
+            color: #475569;
+        }
+
+        .node-decision {
+            border-color: #d97706;
+            background: #fffbeb;
+            transform: rotate(0deg);
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            padding: 18px 28px;
+            min-width: 100px;
+            min-height: 80px;
+            border: none;
+            background: #fffbeb;
+            position: relative;
+            box-shadow: 0 0 0 2px #d97706;
+        }
+        .node-decision .decision-content {
+            transform: rotate(0deg);
+            font-weight: 600;
+            color: #92400e;
+        }
+        .node-decision .decision-content .small {
+            font-weight: 400;
+            font-size: 13px;
+            color: #b45309;
+        }
+
+        .node-end {
+            border-color: #2563eb;
+            background: #eff6ff;
+            border-radius: 30px;
+            padding: 8px 28px;
+            color: #1e40af;
+        }
+        .node-end .node-label {
+            color: #1e40af;
+        }
+
+        .node-result {
+            border-color: #059669;
+            background: #ecfdf5;
+            color: #065f46;
+        }
+        .node-result .node-label {
+            color: #065f46;
+        }
+
+        /* 箭头连接线 */
+        .flow-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4px 0;
+            color: #94a3b8;
+            font-size: 20px;
+            font-weight: 300;
+            user-select: none;
+            position: relative;
+        }
+        .flow-arrow .line {
+            width: 2px;
+            height: 22px;
+            background: #94a3b8;
+        }
+        .flow-arrow .arrow-head {
+            font-size: 18px;
+            line-height: 1;
+            color: #94a3b8;
+            margin-top: -4px;
+        }
+        .flow-arrow .arrow-label {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        /* 分支箭头（选择结构专用） */
+        .branch-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            padding: 6px 0;
+            position: relative;
+        }
+
+        .branch-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .branch-item .branch-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 4px;
+        }
+        .branch-item .branch-label .true {
+            color: #059669;
+        }
+        .branch-item .branch-label .false {
+            color: #b91c1c;
+        }
+
+        .branch-item .branch-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        .branch-item .branch-arrow .line {
+            width: 2px;
+            height: 18px;
+            background: #94a3b8;
+        }
+        .branch-item .branch-arrow .arrow-head {
+            font-size: 16px;
+            line-height: 1;
+            margin-top: -4px;
+        }
+
+        /* ---- 右栏：选择结构 ---- */
+        .right-panel {
+            flex: 1 1 50%;
+            padding: 24px 20px 24px;
+            background: #fafcff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---- 底部对比总结 ---- */
+        .summary {
+            margin-top: 24px;
+            padding: 16px 24px;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 16px 36px;
+            font-size: 16px;
+            color: #1e293b;
+        }
+        .summary .item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .summary .item .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .summary .item .label {
+            font-weight: 500;
+        }
+        .summary .item .value {
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .summary .divider-dot {
+            color: #cbd5e1;
+            font-size: 22px;
+        }
+
+        /* ===== 特色对比标注 ===== */
+        .feature-tag {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 2px 14px;
+            border-radius: 20px;
+            margin-top: 10px;
+            background: #e2e8f0;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .feature-tag.unique {
+            background: #dbeafe;
+            color: #1e40af;
+            border-color: #93c5fd;
+        }
+        .feature-tag.unique-green {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #6ee7b7;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 860px) {
+            .container {
+                padding: 20px 16px;
+                border-radius: 12px;
+            }
+            .compare-grid {
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: 2px dashed #cbd5e1;
+                padding: 18px 16px;
+            }
+            .right-panel {
+                padding: 18px 16px;
+            }
+            .title {
+                font-size: 24px;
+            }
+            .subtitle {
+                font-size: 15px;
+                padding: 12px 16px;
+            }
+            .flowchart {
+                max-width: 100%;
+            }
+            .branch-container {
+                gap: 16px;
+            }
+            .summary {
+                font-size: 14px;
+                gap: 10px 20px;
+                padding: 12px 16px;
+            }
+            .summary .divider-dot {
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 12px 10px;
+            }
+            .title {
+                font-size: 20px;
+            }
+            .subtitle {
+                font-size: 13px;
+                padding: 10px 12px;
+            }
+            .panel-title {
+                font-size: 17px;
+            }
+            .flow-node {
+                font-size: 14px;
+                padding: 8px 14px;
+                min-width: 80px;
+            }
+            .node-decision {
+                min-width: 70px;
+                min-height: 60px;
+                padding: 12px 18px;
+            }
+            .node-decision .decision-content {
+                font-size: 14px;
+            }
+            .branch-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .branch-item {
+                flex-direction: row;
+                gap: 8px;
+            }
+            .branch-item .branch-arrow .line {
+                height: 12px;
+                width: 2px;
+            }
+            .summary {
+                font-size: 12px;
+                flex-direction: column;
+                gap: 6px;
+                padding: 10px 14px;
+            }
+            .summary .divider-dot {
+                display: none;
+            }
+            .feature-tag {
+                font-size: 11px;
+                padding: 1px 10px;
+            }
+        }
+
+        /* ===== 打印优化 ===== */
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0.3in;
+            }
+            .container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .compare-grid {
+                border-color: #ccc;
+            }
+            .left-panel {
+                border-right-color: #ccc;
+            }
+            .flow-node {
+                border-color: #999 !important;
+            }
+            .node-decision {
+                border: 2px solid #d97706 !important;
+                clip-path: none !important;
+                transform: none !important;
+                background: #fffbeb !important;
+                padding: 12px 20px;
+                border-radius: 4px;
+                min-height: auto;
+            }
+            .node-decision .decision-content {
+                transform: none !important;
+            }
+            .flow-arrow .line,
+            .branch-item .branch-arrow .line {
+                background: #999;
+            }
+            .flow-arrow .arrow-head,
+            .branch-item .branch-arrow .arrow-head {
+                color: #999;
+            }
+            .summary {
+                border-color: #ccc;
+                background: #f8fafc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== 标题区 ===== -->
+        <div class="header">
+            <span class="title">选择结构 · <span class="accent">顺序结构</span> 对比</span>
+            <span class="badge">控制结构</span>
+        </div>
+
+        <div class="subtitle">
+            <strong>核心区别</strong>：顺序结构按 <span class="hl">自上而下</span> 的顺序依次执行每条语句；
+            选择结构则根据 <span class="hl-blue">条件判断</span> 的结果，<span class="hl">选择</span> 执行不同的分支路径。
+            下图对比了两种结构的执行流程。
+        </div>
+
+        <!-- ===== 主体：左右对比 ===== -->
+        <div class="compare-grid">
+
+            <!-- ======== 左栏：顺序结构 ======== -->
+            <div class="left-panel">
+                <div class="panel-title">
+                    <span class="icon">⬇️</span> 顺序结构
+                    <span class="tag">Sequential</span>
+                </div>
+
+                <div class="flowchart">
+                    <!-- 开始 -->
+                    <div class="flow-node node-start">
+                        开始
+                        <span class="node-label">入口</span>
+                    </div>
+
+                    <!-- 箭头 -->
+                    <div class="flow-arrow">
+                        <div class="line"></div>
+                        <div class="arrow-head">▼</div>
+                    </div>
+
+                    <!-- 语句1 -->
+                    <div class="flow-node node-process">
+                        语句 1
+                        <span class="node-label">顺序执行</span>
+                    </div>
+
+                    <!-- 箭头 -->
+                    <div class="flow-arrow">
+                        <div class="line"></div>
+                        <div class="arrow-head">▼</div>
+                    </div>
+
+                    <!-- 语句2 -->
+                    <div class="flow-node node-process">
+                        语句 2
+                        <span class="node-label">顺序执行</span>
+                    </div>
+
+                    <!-- 箭头 -->
+                    <div class="flow-arrow">
+                        <div class="line"></div>
+                        <div class="arrow-head">▼</div>
+                    </div>
+
+                    <!-- 语句3 -->
+                    <div class="flow-node node-process">
+                        语句 3
+                        <span class="node-label">顺序执行</span>
+                    </div>
+
+                    <!-- 箭头 -->
+                    <div class="flow-arrow">
+                        <div class="line"></div>
+                        <div class="arrow-head">▼</div>
+                    </div>
+
+                    <!-- 结束 -->
+                    <div class="flow-node node-end">
+                        结束
+                        <span class="node-label">出口</span>
+                    </div>
+
+                    <!-- 特征标注 -->
+                    <span class="feature-tag">➡️ 单一路径 · 无分支</span>
+                </div>
+            </div>
+
+            <!-- ======== 右栏：选择结构 ======== -->
+            <div class="right-panel">
+                <div class="panel-title">
+                    <span class="icon">🔀</span> 选择结构
+                    <span class="tag tag-blue">Selection</span>
+                </div>
+
+                <div class="flowchart">
+                    <!-- 开始 -->
+                    <div class="flow-node node-start">
+                        开始
+                        <span class="node-label">入口</span>
+                    </div>
+
+                    <!-- 箭头 -->
+                    <div class="flow-arrow">
+                        <div class="line"></div>
+                        <div class="arrow-head">▼</div>
+                    </div>
+
+                    <!-- 条件判断（菱形） -->
+                    <div class="flow-node node-decision">
+                        <span class="decision-content">
+                            条件<br />
+                            <span class="small">条件成立 ?</span>
+                        </span>
+                    </div>
+
+                    <!-- 分支 -->
+                    <div class="branch-container">
+                        <!-- 真分支 -->
+                        <div class="branch-item">
+                            <span class="branch-label"><span class="true">✓ 真 (True)</span></span>
+                            <div class="branch-arrow">
+                                <div class="line"></div>
+                                <div class="arrow-head">▼</div>
+                            </div>
+                            <div class="flow-node node-result" style="min-width:80px; padding:8px 14px; font-size:14px;">
+                                语句 A
+                                <span class="node-label">真分支</span>
+                            </div>
+                        </div>
+
+                        <!-- 假分支 -->
+                        <div class="branch-item">
+                            <span class="branch-label"><span class="false">✗ 假 (False)</span></span>
+                            <div class="branch-arrow">
+                                <div class="line"></div>
+                                <div class="arrow-head">▼</div>
+                            </div>
+                            <div class="flow-node node-process" style="min-width:80px; padding:8px 14px; font-size:14px; border-color:#94a3b8;">
+                                语句 B
+                                <span class="node-label">假分支</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 汇合箭头 -->
+                    <div class="flow-arrow" style="padding-top:10px;">
+                        <div class="line" style="height:16px;"></div>
+                        <div class="arrow-head">▼</div>
+                        <span class="arrow-label">汇合</span>
+                    </div>
+
+                    <!-- 结束 -->
+                    <div class="flow-node node-end">
+                        结束
+                        <span class="node-label">出口</span>
+                    </div>
+
+                    <!-- 特征标注 -->
+                    <span class="feature-tag unique">🔀 多分支 · 条件驱动</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ===== 底部对比总结 ===== -->
+        <div class="summary">
+            <span class="item">
+                <span class="dot" style="background:#2563eb;"></span>
+                <span class="label">顺序结构：</span>
+                <span class="value">自上而下，依次执行，无分支</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#d97706;"></span>
+                <span class="label">选择结构：</span>
+                <span class="value">条件判断，分支选择，路径独立</span>
+            </span>
+            <span class="divider-dot">|</span>
+            <span class="item">
+                <span class="dot" style="background:#059669;"></span>
+                <span class="label">独特之处：</span>
+                <span class="value">程序可根据条件「智能」选择执行路径</span>
+            </span>
+        </div>
+
+    </div>
+
+</body>
+</html>
