@@ -1,0 +1,197 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`课中这一段，最大的变化不是热闹，是能看见。
+
+以前上课我靠经验猜：看前排几个学生的眼神，大概知道讲没讲明白。这个判断经常是错的，安静的学生不一定懂。
+
+现在不一样。一个概念讲完，我立刻投一次票，正确率当场出来。低于六成，我就知道这个地方得换一种讲法重讲一遍。
+
+词云这个功能我特别推荐，学生打上来的真实想法直接铺在大屏上，那些错误概念是藏不住的。抢答和随机选人则解决另一个问题——边缘学生不会再隐身。
+
+但我想强调右边这张卡上的红线：统计归 AI，人归你。谁走神、谁焦虑、谁最近状态不对，这些平台判断不了，得你在教室里用眼睛看。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                课中 · 授课与互动：让数据替你看见课堂
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '540px' }}>
+        <Box style={{ height: '292px', borderRadius: '14px', overflow: 'hidden' }}>
+            <svg width={1152} height={292} viewBox='0 0 1152 292'>
+                <rect x='0' y='0' width='1152' height='292' rx='14' fill='#F4F8FC' />
+                <g stroke='#2E6FB7' strokeWidth='1.5' strokeDasharray='5 4' opacity='0.5'>
+                    <line x1='170' y1='90' x2='452' y2='112' />
+                    <line x1='140' y1='190' x2='452' y2='168' />
+                    <line x1='300' y1='58' x2='452' y2='104' />
+                    <line x1='250' y1='250' x2='452' y2='200' />
+                    <line x1='700' y1='112' x2='982' y2='90' />
+                    <line x1='700' y1='168' x2='1012' y2='190' />
+                    <line x1='700' y1='104' x2='852' y2='58' />
+                    <line x1='700' y1='200' x2='902' y2='250' />
+                </g>
+                <g fill='#E8EFF7' stroke='#2E6FB7' strokeWidth='1.5'>
+                    <rect x='78' y='76' width='76' height='28' rx='14' />
+                    <rect x='52' y='176' width='76' height='28' rx='14' />
+                    <rect x='998' y='76' width='76' height='28' rx='14' />
+                    <rect x='1024' y='176' width='76' height='28' rx='14' />
+                </g>
+                <g fill='#2E6FB7'>
+                    <circle cx='170' cy='90' r='9' />
+                    <circle cx='140' cy='190' r='9' />
+                    <circle cx='300' cy='58' r='9' />
+                    <circle cx='250' cy='250' r='9' />
+                    <circle cx='982' cy='90' r='9' />
+                    <circle cx='1012' cy='190' r='9' />
+                </g>
+                <g fill='#C8A02C'>
+                    <circle cx='852' cy='58' r='11' />
+                    <circle cx='902' cy='250' r='11' />
+                </g>
+                <rect x='452' y='78' width='248' height='150' rx='12' fill='#123A63' />
+                <rect x='474' y='98' width='104' height='10' rx='5' fill='#FFFFFF' opacity='0.45' />
+                <g>
+                    <rect x='474' y='126' width='86' height='20' rx='6' fill='#2E6FB7' />
+                    <rect x='570' y='126' width='56' height='20' rx='6' fill='#C8A02C' />
+                    <rect x='636' y='126' width='44' height='20' rx='6' fill='#FFFFFF' opacity='0.35' />
+                    <rect x='474' y='156' width='70' height='20' rx='6' fill='#FFFFFF' opacity='0.35' />
+                    <rect x='554' y='156' width='96' height='20' rx='6' fill='#2E6FB7' />
+                    <rect x='474' y='186' width='110' height='20' rx='6' fill='#C8A02C' />
+                    <rect x='594' y='186' width='86' height='20' rx='6' fill='#FFFFFF' opacity='0.35' />
+                </g>
+                <g fill='#2E6FB7' opacity='0.16'>
+                    <circle cx='380' cy='140' r='4' />
+                    <circle cx='360' cy='210' r='4' />
+                    <circle cx='792' cy='140' r='4' />
+                    <circle cx='812' cy='210' r='4' />
+                    <circle cx='576' cy='44' r='4' />
+                    <circle cx='576' cy='262' r='4' />
+                </g>
+            </svg>
+        </Box>
+
+        <Box style={{ height: '218px', flexDirection: 'row', gap: '26px', marginTop: '18px' }}>
+            <Box
+                style={{
+                    width: '340px',
+                    padding: '24px 24px',
+                    background: '#F4F8FC',
+                    borderRadius: '12px',
+                    borderTop: '4px solid #123A63',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '20px',
+                        background: '#123A63',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '14px',
+                    }}
+                >
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text>
+                </Box>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                    签到
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#5A6675' }}>
+                    一键、二维码、位置签到，三十秒完成考勤，迟到与缺勤自动进入学情记录。省下的点名时间全部还给讲授与互动。
+                </Text>
+                <Text style={{ fontSize: 13, color: '#8A94A3', marginTop: 'auto', paddingTop: '10px' }}>
+                    平台承载：签到 · 课堂考勤
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    width: '420px',
+                    padding: '24px 26px',
+                    background: '#123A63',
+                    borderRadius: '12px',
+                    borderTop: '4px solid #C8A02C',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '20px',
+                        background: '#C8A02C',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '14px',
+                    }}
+                >
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#123A63' }}>2</Text>
+                </Box>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF', marginBottom: '10px' }}>
+                    投票 · 词云 · 抢答 · 选人
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.65, color: 'rgba(255,255,255,0.78)' }}>
+                    一个概念讲完立刻投一次，错误理解当场暴露；词云把学生的真实想法直接铺到大屏上；抢答与随机选人让边缘学生不再隐身。这是把「一言堂」改成对话的最低成本手段。
+                </Text>
+                <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.55)', marginTop: 'auto', paddingTop: '10px' }}>
+                    平台承载：投票 · 词云 · 抢答 · 选人 · 思辨擂台
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    width: '340px',
+                    padding: '24px 24px',
+                    background: '#F4F8FC',
+                    borderRadius: '12px',
+                    borderTop: '4px solid #2E6FB7',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '40px',
+                        height: '40px',
+                        borderRadius: '20px',
+                        background: '#2E6FB7',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: '14px',
+                    }}
+                >
+                    <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+                </Box>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                    数据统计 · 实时看板
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#5A6675' }}>
+                    应答率、正确率、高频错题当场可见。低于六成就换讲法重来，不再凭前排几双眼睛猜。AI 只做统计，不判断人。
+                </Text>
+                <Text style={{ fontSize: 13, color: '#8A94A3', marginTop: 'auto', paddingTop: '10px' }}>
+                    平台承载：学情实时看板 · 章节测试统计
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>04 / 10</Text>
+    </Box>
+</Slide>

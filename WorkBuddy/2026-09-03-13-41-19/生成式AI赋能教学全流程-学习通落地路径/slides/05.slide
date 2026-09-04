@@ -1,0 +1,156 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`课后这三件事，是我最建议老师们先动手的地方，因为它见效最快、风险最低。
+
+AI 出题解决的是供给问题。同一个知识点，基础薄弱的学生做巩固题，学有余力的做拓展题，这在过去根本做不到，我们只有一份作业。
+
+AI 批阅解决的是产能。客观题交给平台，代码作业先过一遍格式检测，我们只看逻辑。
+
+AI 答疑最省时间。它只在你上传的讲义和题库范围内回答，不会像通用大模型那样自由发挥。学生半夜问一句数组越界怎么回事，它当场就答了。
+
+但每一项我都标了教师动作。出题要审题干，AI 出的题经常有歧义；批阅只到客观题为止，逻辑和创新必须人来看；答疑要看后台被点踩的回答，那些恰恰是你下周该重点讲的内容。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                课后 · 巩固：三件事交给 AI，教师只做判断
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '540px', flexDirection: 'row', gap: '32px' }}>
+        <Box style={{ width: '518px', height: '540px', borderRadius: '14px', overflow: 'hidden' }}>
+            <svg width={518} height={540} viewBox='0 0 518 540'>
+                <rect x='0' y='0' width='518' height='540' rx='14' fill='#F4F8FC' />
+                <g stroke='#2E6FB7' strokeWidth='1.5' strokeDasharray='5 4' opacity='0.5'>
+                    <line x1='200' y1='300' x2='140' y2='332' />
+                    <line x1='336' y1='300' x2='392' y2='398' />
+                </g>
+                <rect x='58' y='44' width='402' height='248' rx='12' fill='#FFFFFF' stroke='#2E6FB7' strokeWidth='1.5' />
+                <rect x='58' y='44' width='402' height='40' rx='12' fill='#123A63' />
+                <g fill='#FFFFFF' opacity='0.55'>
+                    <circle cx='82' cy='64' r='5' />
+                    <circle cx='102' cy='64' r='5' />
+                    <circle cx='122' cy='64' r='5' />
+                </g>
+                <g>
+                    <rect x='84' y='106' width='248' height='12' rx='6' fill='#E8EFF7' />
+                    <rect x='84' y='132' width='308' height='12' rx='6' fill='#E8EFF7' />
+                    <rect x='84' y='158' width='196' height='12' rx='6' fill='#E8EFF7' />
+                    <rect x='84' y='196' width='200' height='12' rx='6' fill='#2E6FB7' opacity='0.35' />
+                    <rect x='84' y='222' width='262' height='12' rx='6' fill='#2E6FB7' opacity='0.35' />
+                    <rect x='84' y='248' width='164' height='12' rx='6' fill='#2E6FB7' opacity='0.35' />
+                </g>
+                <circle cx='404' cy='186' r='23' fill='#C8A02C' />
+                <path d='M393 187 l 8 9 l 17 -21' fill='none' stroke='#FFFFFF' strokeWidth='3.5' strokeLinecap='round' strokeLinejoin='round' />
+                <g>
+                    <path d='M62 386 L62 346 L86 330 L86 386 Z' fill='#E8EFF7' />
+                    <rect x='40' y='330' width='204' height='66' rx='16' fill='#E8EFF7' stroke='#2E6FB7' strokeWidth='1.5' />
+                    <rect x='62' y='350' width='142' height='10' rx='5' fill='#2E6FB7' opacity='0.34' />
+                    <rect x='62' y='370' width='98' height='10' rx='5' fill='#2E6FB7' opacity='0.34' />
+                </g>
+                <g>
+                    <path d='M446 456 L446 416 L470 400 L470 456 Z' fill='#123A63' />
+                    <rect x='290' y='400' width='192' height='66' rx='16' fill='#123A63' />
+                    <rect x='312' y='420' width='132' height='10' rx='5' fill='#FFFFFF' opacity='0.40' />
+                    <rect x='312' y='440' width='88' height='10' rx='5' fill='#FFFFFF' opacity='0.40' />
+                </g>
+                <g fill='#2E6FB7' opacity='0.16'>
+                    <circle cx='486' cy='96' r='5' />
+                    <circle cx='30' cy='150' r='5' />
+                    <circle cx='492' cy='500' r='5' />
+                    <circle cx='24' cy='480' r='5' />
+                </g>
+            </svg>
+        </Box>
+
+        <Box style={{ width: '602px', justifyContent: 'space-between' }}>
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #123A63',
+                    borderRadius: '10px',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63' }}>AI 出题</Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3' }}>智能命题 · 分层题库</Text>
+                </Box>
+                <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }} />
+                <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '10px' }}>
+                    按知识点自动组卷，同一考点一次生成基础、进阶、挑战三档，让不同层次的学生都有合适的题可做。
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold', marginTop: 'auto' }}>
+                    教师审题干与答案唯一性——AI 出的题常有歧义
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #2E6FB7',
+                    borderRadius: '10px',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63' }}>AI 批阅</Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3' }}>客观题自动批改 · 代码格式检测</Text>
+                </Box>
+                <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }} />
+                <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '10px' }}>
+                    选择判断与填空题自动批阅，代码作业先过一遍格式与规范检测，把教师从重复劳动中彻底解放出来。
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold', marginTop: 'auto' }}>
+                    代码逻辑、创新打分、答辩表现——这三样必须人工
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #C8A02C',
+                    borderRadius: '10px',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63' }}>AI 答疑</Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3' }}>AI 助教 · 基于课程知识库</Text>
+                </Box>
+                <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }} />
+                <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '10px' }}>
+                    全天候接住重复提问，回答只在你上传的讲义与题库范围内，带出处、可点赞点踩，不会自由发挥。
+                </Text>
+                <Text style={{ fontSize: 15, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold', marginTop: 'auto' }}>
+                    定期翻被点踩的回答——那就是下周要重点讲的地方
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>05 / 10</Text>
+    </Box>
+</Slide>

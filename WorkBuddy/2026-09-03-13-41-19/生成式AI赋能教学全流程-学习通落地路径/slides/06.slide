@@ -1,0 +1,203 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`这一页是整套方法里我最想让大家记住的。
+
+平台会按学习行为把学生分成四层。但我要提醒一句：分层本身不是目的，给每层一条不同的成长路线才是目的。
+
+全优层的学生别再让他做重复练习，给他创新挑战任务。提升层的学生，颗粒度要降下来，先让他尝到做对的滋味，建立正反馈。
+
+最关键的是下面这句话——分层发任务，但评分标准必须统一。
+
+我见过有老师给不同层用不同的评分尺子，本意是照顾弱的学生，结果变成了评价不公，学生之间一比较就出问题。任务可以不同，尺子只能有一把。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                学情画像：分层之后，给每人一条路
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '430px', flexDirection: 'row', gap: '32px' }}>
+        <Box style={{ width: '420px' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'flex-end', gap: '10px' }}>
+                <Text
+                    style={{
+                        fontSize: 120,
+                        fontWeight: 'bold',
+                        lineHeight: 1,
+                        color: '#C8A02C',
+                        fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    }}
+                >
+                    4
+                </Text>
+                <Text
+                    style={{
+                        fontSize: 30,
+                        fontWeight: 'bold',
+                        color: '#123A63',
+                        paddingBottom: '16px',
+                        fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    }}
+                >
+                    层学生分层
+                </Text>
+            </Box>
+            <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '20px', marginBottom: '18px' }} />
+            <Text style={{ fontSize: 17, lineHeight: 1.7, color: '#1F2933' }}>
+                平台按学习行为、任务完成度与测试表现自动分层，并生成文字诊断。
+            </Text>
+            <Text style={{ fontSize: 17, lineHeight: 1.7, color: '#123A63', fontWeight: 'bold', marginTop: '14px' }}>
+                但分层不是目的。
+            </Text>
+            <Text style={{ fontSize: 17, lineHeight: 1.7, color: '#1F2933', marginTop: '6px' }}>
+                给每一层一条不同的成长路线，才是画像真正的价值所在。
+            </Text>
+            <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#8A94A3', marginTop: 'auto' }}>
+                平台承载：学情画像 · 学习预警 · 个性化任务推送
+            </Text>
+        </Box>
+
+        <Box style={{ width: '700px', justifyContent: 'space-between' }}>
+            <Box
+                style={{
+                    width: '420px',
+                    height: '98px',
+                    background: '#123A63',
+                    borderRadius: '12px',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0 26px',
+                    borderLeft: '5px solid #C8A02C',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#C8A02C' }}>01</Text>
+                    <Box>
+                        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>全优层</Text>
+                        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.62)' }}>进度超前</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 15, lineHeight: 1.55, color: 'rgba(255,255,255,0.86)', width: '196px', textAlign: 'right' }}>
+                    开放创新挑战任务与竞赛通道
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    width: '510px',
+                    height: '98px',
+                    background: '#2E6FB7',
+                    borderRadius: '12px',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0 26px',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF' }}>02</Text>
+                    <Box>
+                        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>学霸层</Text>
+                        <Text style={{ fontSize: 13, color: 'rgba(255,255,255,0.72)' }}>稳定但欠深度</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 15, lineHeight: 1.55, color: 'rgba(255,255,255,0.92)', width: '286px', textAlign: 'right' }}>
+                    推综合项目与代码评审任务，练工程判断力
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    width: '600px',
+                    height: '98px',
+                    background: '#E8EFF7',
+                    borderRadius: '12px',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0 26px',
+                    borderLeft: '5px solid #2E6FB7',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#2E6FB7' }}>03</Text>
+                    <Box>
+                        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#123A63' }}>勤奋层</Text>
+                        <Text style={{ fontSize: 13, color: '#5A6675' }}>投入高方法弱</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 15, lineHeight: 1.55, color: '#1F2933', width: '376px', textAlign: 'right' }}>
+                    给结构化支架与分步提示，重点补调试和读码能力
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    width: '690px',
+                    height: '98px',
+                    background: '#F4F8FC',
+                    borderRadius: '12px',
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '0 26px',
+                    border: '1px solid #E8EFF7',
+                    borderLeft: '5px solid #C8A02C',
+                }}
+            >
+                <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px' }}>
+                    <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#C8A02C' }}>04</Text>
+                    <Box>
+                        <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#123A63' }}>提升层</Text>
+                        <Text style={{ fontSize: 13, color: '#5A6675' }}>基础薄弱 · 优先干预</Text>
+                    </Box>
+                </Box>
+                <Text style={{ fontSize: 15, lineHeight: 1.55, color: '#1F2933', width: '466px', textAlign: 'right' }}>
+                    降低任务颗粒度，配简化讲解与示例，先建立正反馈
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box
+        style={{
+            height: '96px',
+            marginTop: '14px',
+            padding: '24px 32px',
+            background: '#123A63',
+            borderRadius: '12px',
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: '22px',
+        }}
+    >
+        <Box style={{ width: '5px', height: '48px', background: '#C8A02C' }} />
+        <Text style={{ fontSize: 19, lineHeight: 1.6, color: '#FFFFFF' }}>
+            任务可以分层发，<span style={{ color: '#C8A02C', fontWeight: 'bold' }}>评分标准必须统一</span>——同一把尺子量到底。用不同的尺子照顾弱者，本意是善意，结果是评价不公。
+        </Text>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>06 / 10</Text>
+    </Box>
+</Slide>

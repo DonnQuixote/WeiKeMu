@@ -1,0 +1,70 @@
+=== boot pid=33748 ts=2026-09-03 14:33:06.204 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/01.slide --project . ===
+[2026-09-03 14:33:06.198] [INFO ] [pid=33748] [validate] ok slideId=01 status=ready ms=5358
+=== boot pid=34488 ts=2026-09-03 14:33:50.465 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/01.slide ===
+[2026-09-03 14:33:50.444] [INFO ] [pid=34488] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:33:50.733] [INFO ] [pid=34488] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:33:50.762] [INFO ] [pid=34488] [mcp] mcp:slide_get_info ok ms=26
+=== boot pid=1632 ts=2026-09-03 14:36:20.508 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/02.slide --project . ===
+[2026-09-03 14:36:20.504] [INFO ] [pid=1632] [validate] ok slideId=02 status=ready ms=7580
+=== boot pid=32388 ts=2026-09-03 14:36:40.558 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/02.slide ===
+[2026-09-03 14:36:40.547] [INFO ] [pid=32388] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:36:40.728] [INFO ] [pid=32388] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:36:40.759] [INFO ] [pid=32388] [mcp] mcp:slide_get_info ok ms=27
+=== boot pid=21092 ts=2026-09-03 14:39:03.053 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/03.slide --project . ===
+[2026-09-03 14:39:03.038] [INFO ] [pid=21092] [validate] ok slideId=03 status=ready ms=9908
+=== boot pid=34432 ts=2026-09-03 14:39:37.454 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/03.slide ===
+[2026-09-03 14:39:37.419] [INFO ] [pid=34432] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:39:37.901] [INFO ] [pid=34432] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:39:38.007] [INFO ] [pid=34432] [mcp] mcp:slide_get_info ok ms=81
+=== boot pid=16540 ts=2026-09-03 14:41:53.345 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/04.slide --project . ===
+[2026-09-03 14:41:53.341] [WARN ] [pid=16540] [validate] validation FAIL slideId=04 error=❌ 1 overflow(s) [bottom] (canvas height=720):
+
+124 | 
+125 |             <Box
+      ~~~~ Bottom+3px ms=2156
+=== boot pid=35752 ts=2026-09-03 14:42:45.020 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/04.slide --project . ===
+[2026-09-03 14:42:45.011] [INFO ] [pid=35752] [validate] ok slideId=04 status=ready ms=3728
+=== boot pid=18276 ts=2026-09-03 14:43:09.849 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/04.slide ===
+[2026-09-03 14:43:09.838] [INFO ] [pid=18276] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:43:10.044] [INFO ] [pid=18276] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:43:10.100] [INFO ] [pid=18276] [mcp] mcp:slide_get_info ok ms=49
+=== boot pid=29336 ts=2026-09-03 14:45:06.020 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/05.slide --project . ===
+[2026-09-03 14:45:06.016] [INFO ] [pid=29336] [validate] ok slideId=05 status=ready ms=3667
+=== boot pid=5436 ts=2026-09-03 14:45:28.561 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/05.slide ===
+[2026-09-03 14:45:28.547] [INFO ] [pid=5436] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:45:28.796] [INFO ] [pid=5436] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:45:28.830] [INFO ] [pid=5436] [mcp] mcp:slide_get_info ok ms=30
+=== boot pid=34144 ts=2026-09-03 14:47:22.596 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/06.slide --project . ===
+[2026-09-03 14:47:22.593] [INFO ] [pid=34144] [validate] ok slideId=06 status=ready ms=5901
+=== boot pid=20588 ts=2026-09-03 14:47:54.443 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/06.slide ===
+[2026-09-03 14:47:54.432] [INFO ] [pid=20588] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:47:54.983] [INFO ] [pid=20588] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:47:55.047] [INFO ] [pid=20588] [mcp] mcp:slide_get_info ok ms=61
+=== boot pid=11280 ts=2026-09-03 14:49:42.657 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/07.slide --project . ===
+[2026-09-03 14:49:42.654] [INFO ] [pid=11280] [validate] ok slideId=07 status=ready ms=4221
+=== boot pid=12928 ts=2026-09-03 14:50:00.842 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/07.slide ===
+[2026-09-03 14:50:00.835] [INFO ] [pid=12928] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:50:00.960] [INFO ] [pid=12928] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl5c8n5_hruiyo79"}
+[2026-09-03 14:50:00.984] [INFO ] [pid=12928] [mcp] mcp:slide_get_info ok ms=23
+=== boot pid=15196 ts=2026-09-03 14:51:33.721 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/08.slide --project . ===
+[2026-09-03 14:51:33.719] [INFO ] [pid=15196] [validate] ok slideId=08 status=ready ms=1624
+=== boot pid=7076 ts=2026-09-03 14:51:48.104 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/08.slide ===
+[2026-09-03 14:51:48.098] [INFO ] [pid=7076] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:51:48.197] [INFO ] [pid=7076] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl62b8u_q3ek9ru4"}
+[2026-09-03 14:51:48.207] [INFO ] [pid=7076] [mcp] mcp:slide_get_info ok ms=8
+=== boot pid=35780 ts=2026-09-03 14:53:13.761 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/09.slide --project . ===
+[2026-09-03 14:53:13.758] [INFO ] [pid=35780] [validate] ok slideId=09 status=ready ms=1610
+=== boot pid=15348 ts=2026-09-03 14:53:27.612 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/09.slide ===
+[2026-09-03 14:53:27.608] [INFO ] [pid=15348] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:53:27.747] [INFO ] [pid=15348] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl62b8u_q3ek9ru4"}
+[2026-09-03 14:53:27.758] [INFO ] [pid=15348] [mcp] mcp:slide_get_info ok ms=9
+=== boot pid=7504 ts=2026-09-03 14:54:23.095 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js slides/10.slide --project . ===
+[2026-09-03 14:54:23.094] [INFO ] [pid=7504] [validate] ok slideId=10 status=ready ms=1422
+=== boot pid=35308 ts=2026-09-03 14:54:36.679 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\index.js upsert-dsl 生成式AI赋能教学全流程-学习通落地路径.pptx --dsl-file slides/10.slide ===
+[2026-09-03 14:54:36.672] [INFO ] [pid=35308] [server-url] env TENCENT_DOCS_LOCAL_MCP = http://127.0.0.1:39099/mcp
+[2026-09-03 14:54:36.774] [INFO ] [pid=35308] [mcp] mcp:slide_get_info send url=http://127.0.0.1:39099/mcp args={"file_id":"sid_mtl62b8u_q3ek9ru4"}
+[2026-09-03 14:54:36.782] [INFO ] [pid=35308] [mcp] mcp:slide_get_info ok ms=6
+=== boot pid=24068 ts=2026-09-03 14:54:43.761 cwd=C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径 argv=C:\Users\vcom\.workbuddy\binaries\node\versions\22.22.2-2\node_modules\@tencent\slidep\dist\slidep-validate.js --all --project . ===
+[2026-09-03 14:54:43.758] [INFO ] [pid=24068] [validate] --all mode: found 10 files in C:\Users\vcom\WorkBuddy\2026-09-03-13-41-19\生成式AI赋能教学全流程-学习通落地路径\slides
+[2026-09-03 14:54:43.783] [INFO ] [pid=24068] [validate] batch start files=10 checkOverflow=true
+[2026-09-03 14:54:47.027] [INFO ] [pid=24068] [validate] batch done total=10 passed=10 failed=0 ms=3270

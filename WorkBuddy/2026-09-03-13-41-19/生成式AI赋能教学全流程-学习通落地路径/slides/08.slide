@@ -1,0 +1,222 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`讲了七页怎么用，这一页讲什么不能用。
+
+先说学术诚信。很多老师的第一反应是找检测工具，我的看法是方向反了。检测永远滞后于生成，你追不上的。真正的办法是改任务设计——把作业出成必须结合个人经历、必须引用课堂材料才能答的题，AI 就算想代写也无从下手。
+
+第二是幻觉。学习通的 AI 助教只在你上传的知识库里作答，这既是它的优点也是它的风险。你把一份有错的讲义传进去，它就认认真真地对着全班讲一学期。所以审校这一步省不掉。
+
+第三条是主体性，也是我最在意的。AI 给出的每一个结论，都得经过你。成绩怎么给，永远是你说了算。
+
+右边这几条红线，建议直接抄进教案首页。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                三道边界：AI 能做的与不能做的
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '540px', flexDirection: 'row', gap: '32px' }}>
+        <Box style={{ width: '714px', justifyContent: 'space-between' }}>
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '24px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #123A63',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '20px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#123A63',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>壹</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        学术诚信 — 靠任务设计，不靠检测工具
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.65, color: '#1F2933' }}>
+                        把作业改成必须结合个人经历与课堂材料才能作答的题型，让 AI 代写无从下手；同时要求学生提交 AI 使用声明，写清哪部分由 AI 生成、自己改了什么。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3', marginTop: 'auto', paddingTop: '8px' }}>
+                        过程性证据：阶段提交 · 现场答辩 · 调试日志 · 修改迭代记录
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '24px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #2E6FB7',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '20px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#2E6FB7',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#FFFFFF' }}>贰</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        AI 幻觉 — 靠知识库审校，不靠事后纠错
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.65, color: '#1F2933' }}>
+                        AI 助教只在你上传的知识库范围内作答，所以知识库质量就等于回答质量。一份带错的讲义传进去，它会对着全班认认真真讲一整个学期。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3', marginTop: 'auto', paddingTop: '8px' }}>
+                        五步审核闸门 · 未经审核的 AI 素材禁止直接授课
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box
+                style={{
+                    height: '168px',
+                    padding: '24px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #C8A02C',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '20px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#C8A02C',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#123A63' }}>叁</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        教师主体性 — 靠终审权，不靠自觉
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.65, color: '#1F2933' }}>
+                        AI 生成的每一份教学设计、每一条评价结论，都必须经你审核适配。成绩决定权始终在授课教师手里，AI 给出的结果只能作为参考。
+                    </Text>
+                    <Text style={{ fontSize: 13, color: '#8A94A3', marginTop: 'auto', paddingTop: '8px' }}>
+                        落实学校平时成绩与期末成绩双达标制度
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box
+            style={{
+                width: '406px',
+                padding: '30px 28px',
+                background: '#123A63',
+                borderRadius: '14px',
+            }}
+        >
+            <Text style={{ fontSize: 14, color: '#C8A02C', letterSpacing: '2px', marginBottom: '22px' }}>
+                课堂红线清单
+            </Text>
+
+            <Box style={{ flexDirection: 'row', gap: '12px', marginBottom: '18px' }}>
+                <Box style={{ width: '8px', height: '8px', borderRadius: '4px', background: '#C8A02C', marginTop: '7px' }} />
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.86)' }}>
+                    AI 输出必须教师前置审查，课堂不得交由 AI 主导
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: '12px', marginBottom: '18px' }}>
+                <Box style={{ width: '8px', height: '8px', borderRadius: '4px', background: '#C8A02C', marginTop: '7px' }} />
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.86)' }}>
+                    严禁借 AI 工具变相推销企业产品或商业服务
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: '12px', marginBottom: '18px' }}>
+                <Box style={{ width: '8px', height: '8px', borderRadius: '4px', background: '#C8A02C', marginTop: '7px' }} />
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.86)' }}>
+                    不得上传涉密或受版权保护的材料进知识库
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: '12px', marginBottom: '18px' }}>
+                <Box style={{ width: '8px', height: '8px', borderRadius: '4px', background: '#C8A02C', marginTop: '7px' }} />
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.86)' }}>
+                    学情数据只用于改进教学，不作监控与排名惩罚
+                </Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: '12px' }}>
+                <Box style={{ width: '8px', height: '8px', borderRadius: '4px', background: '#C8A02C', marginTop: '7px' }} />
+                <Text style={{ flex: 1, fontSize: 15, lineHeight: 1.6, color: 'rgba(255,255,255,0.86)' }}>
+                    不得由 AI 判断学生心理与情绪状态
+                </Text>
+            </Box>
+
+            <Box
+                style={{
+                    marginTop: 'auto',
+                    padding: '18px 20px',
+                    background: 'rgba(200,160,44,0.14)',
+                    border: '1px solid #C8A02C',
+                    borderRadius: '8px',
+                }}
+            >
+                <Text
+                    style={{
+                        fontSize: 20,
+                        fontWeight: 'bold',
+                        color: '#C8A02C',
+                        textAlign: 'center',
+                        fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    }}
+                >
+                    教师是掌舵者
+                </Text>
+                <Text style={{ fontSize: 14, lineHeight: 1.55, color: 'rgba(255,255,255,0.72)', textAlign: 'center', marginTop: '6px' }}>
+                    建议直接抄进教案首页
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>08 / 10</Text>
+    </Box>
+</Slide>

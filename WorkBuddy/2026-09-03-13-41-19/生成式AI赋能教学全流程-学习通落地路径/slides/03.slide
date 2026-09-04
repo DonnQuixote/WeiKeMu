@@ -1,0 +1,298 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`课前这一段的本质变化，是从生产变成审校。过去我们花两小时写教案，现在 AI 十分钟出初稿，我们花一小时审。
+
+先看教学设计。这一步千万别让 AI 替你定目标，目标高度只能人来定。软件工程专业尤其要紧，写代码这件事 AI 已经做得很熟练了，所以目标必须往上抬——抬到能不能定义问题、能不能做工程取舍。
+
+教案和课件可以由 AI 生成，但要过我右边那道五步闸门。
+
+我特别提醒一句，第五步小范围试用不能省。AI 生成的课件经常看起来很完整，一上讲台才发现难度跳了一级。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                课前 · 备课：从「写教案」到「审教案」
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '540px', flexDirection: 'row', gap: '32px' }}>
+        <Box style={{ width: '740px', justifyContent: 'space-between' }}>
+            <Box
+                style={{
+                    height: '170px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #123A63',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '18px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#123A63',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#123A63' }}>教学设计</Text>
+                        <Text style={{ fontSize: 13, color: '#8A94A3' }}>平台承载：任务引擎 · 知识图谱</Text>
+                    </Box>
+                    <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }} />
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '6px' }}>
+                        AI 出初稿：按知识点拆解教学目标，生成梯度化任务草案与分层建议
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold' }}>
+                        教师定高度：目标必须从「会不会写代码」上移到「能不能定义问题、做工程取舍」
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box
+                style={{
+                    height: '170px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #2E6FB7',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '18px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#2E6FB7',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#123A63' }}>教案</Text>
+                        <Text style={{ fontSize: 13, color: '#8A94A3' }}>平台承载：AI 教案 · 章节测试</Text>
+                    </Box>
+                    <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }} />
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '6px' }}>
+                        AI 出初稿：生成完整教案、课堂活动设计、随堂测验题与参考答案
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold' }}>
+                        教师做适配：审校案例合规性，把自己的工程踩坑经验补进去
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box
+                style={{
+                    height: '170px',
+                    padding: '22px 26px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #C8A02C',
+                    borderRadius: '10px',
+                    flexDirection: 'row',
+                    gap: '18px',
+                }}
+            >
+                <Box
+                    style={{
+                        width: '48px',
+                        height: '48px',
+                        borderRadius: '24px',
+                        background: '#C8A02C',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#123A63' }}>课件</Text>
+                        <Text style={{ fontSize: 13, color: '#8A94A3' }}>平台承载：AI 课件 · 课程资源库</Text>
+                    </Box>
+                    <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginBottom: '12px' }}>
+                    </Box>
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#1F2933', marginBottom: '6px' }}>
+                        AI 出初稿：由教案自动生成 PPT 骨架、配图建议与代码演示片段
+                    </Text>
+                    <Text style={{ fontSize: 16, lineHeight: 1.6, color: '#123A63', fontWeight: 'bold' }}>
+                        教师控负荷：逐页核对学生认知负荷，删掉 AI 堆砌的冗余内容
+                    </Text>
+                </Box>
+            </Box>
+        </Box>
+
+        <Box
+            style={{
+                width: '380px',
+                padding: '30px 28px',
+                background: '#123A63',
+                borderRadius: '14px',
+            }}
+        >
+            <Text style={{ fontSize: 14, color: '#C8A02C', letterSpacing: '2px', marginBottom: '20px' }}>
+                五步审核闸门
+            </Text>
+
+            <Box style={{ flexDirection: 'row', gap: '14px', marginBottom: '12px' }}>
+                <Box
+                    style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '18px',
+                        background: 'rgba(200,160,44,0.18)',
+                        border: '1px solid #C8A02C',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#C8A02C' }}>1</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>AI 初稿生成</Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.62)' }}>
+                        教案、课件、习题先由 AI 产出
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ width: '2px', height: '14px', background: 'rgba(255,255,255,0.20)', marginLeft: '17px' }} />
+
+            <Box style={{ flexDirection: 'row', gap: '14px', marginTop: '12px', marginBottom: '12px' }}>
+                <Box
+                    style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '18px',
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.35)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>技术校验</Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.62)' }}>
+                        代码可运行性、逻辑正确性
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ width: '2px', height: '14px', background: 'rgba(255,255,255,0.20)', marginLeft: '17px' }} />
+
+            <Box style={{ flexDirection: 'row', gap: '14px', marginTop: '12px', marginBottom: '12px' }}>
+                <Box
+                    style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '18px',
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.35)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>教学逻辑审核</Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.62)' }}>
+                        难度梯度、知识点匹配度
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ width: '2px', height: '14px', background: 'rgba(255,255,255,0.20)', marginLeft: '17px' }} />
+
+            <Box style={{ flexDirection: 'row', gap: '14px', marginTop: '12px', marginBottom: '12px' }}>
+                <Box
+                    style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '18px',
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.35)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>4</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>小范围试用</Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.62)' }}>
+                        先在一个班试讲再全面铺开
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ width: '2px', height: '14px', background: 'rgba(255,255,255,0.20)', marginLeft: '17px' }} />
+
+            <Box style={{ flexDirection: 'row', gap: '14px', marginTop: '12px' }}>
+                <Box
+                    style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '18px',
+                        background: 'rgba(255,255,255,0.08)',
+                        border: '1px solid rgba(255,255,255,0.35)',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                    }}
+                >
+                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#FFFFFF' }}>5</Text>
+                </Box>
+                <Box style={{ flex: 1 }}>
+                    <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>定稿入库</Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.5, color: 'rgba(255,255,255,0.62)' }}>
+                        进入课程资源库，可共享复用
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box
+                style={{
+                    marginTop: 'auto',
+                    padding: '16px 18px',
+                    border: '1px solid #C8A02C',
+                    borderRadius: '8px',
+                }}
+            >
+                <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#C8A02C' }}>
+                    未经审核的 AI 素材，禁止直接用于授课。知识库质量就是回答质量——错误讲义会被放大成全班性错误认知。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>03 / 10</Text>
+    </Box>
+</Slide>

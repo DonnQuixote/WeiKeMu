@@ -1,0 +1,258 @@
+<Slide
+    style={{
+        width: '1280px',
+        height: '720px',
+        padding: '20px 64px',
+        background: '#FFFFFF',
+        fontFamily: 'Source Han Sans SC, 思源黑体, Noto Sans SC, Inter, sans-serif',
+    }}
+    notes={`先看全局。这四段不是学习通上并列的四个菜单，它们首尾相接，是一个环。
+
+课前设计决定课上练什么，课上的应答数据决定课后推什么题，课后批改出来的错题分布再回到下一堂课的课前设计里。
+
+这个环要是断了，会发生什么。AI 把作业批得再快、答疑答得再准，下一堂课讲的内容也不会有任何变化——那 AI 就只是一个效率工具，不是教学改革。
+
+所以判断你这套 AI 用得对不对，只看一条标准：课后产生的数据，有没有真的改变你下一堂课讲什么。`}
+>
+    <Box style={{ height: '96px', justifyContent: 'flex-start' }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: '16px', height: '46px' }}>
+            <Box style={{ width: '6px', height: '40px', background: '#C8A02C' }} />
+            <Text
+                style={{
+                    fontSize: 34,
+                    fontWeight: 'bold',
+                    color: '#123A63',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    lineHeight: 1.3,
+                }}
+            >
+                一条主线：课前 · 课中 · 课后 · 学情
+            </Text>
+        </Box>
+        <Box style={{ width: '100%', height: '1px', background: '#E8EFF7', marginTop: '14px' }} />
+    </Box>
+
+    <Box style={{ height: '540px', flexDirection: 'row', gap: '32px' }}>
+        <Box
+            style={{
+                width: '340px',
+                padding: '34px 30px',
+                background: '#123A63',
+                borderRadius: '14px',
+                justifyContent: 'flex-start',
+            }}
+        >
+            <Text style={{ fontSize: 14, color: '#C8A02C', letterSpacing: '2px', marginBottom: '20px' }}>
+                核心判断
+            </Text>
+            <Text
+                style={{
+                    fontSize: 28,
+                    fontWeight: 'bold',
+                    lineHeight: 1.45,
+                    color: '#FFFFFF',
+                    fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    marginBottom: '22px',
+                }}
+            >
+                四段不是四个功能
+                <br />
+                而是首尾相接的一环
+            </Text>
+            <Box style={{ width: '100%', height: '1px', background: 'rgba(255,255,255,0.20)', marginBottom: '20px' }} />
+            <Text style={{ fontSize: 15, lineHeight: 1.7, color: 'rgba(255,255,255,0.72)' }}>
+                课后产生的学情数据，如果没有回到下一堂课的课前设计里，每一段的 AI 都只是一个孤岛：批得再快、答得再准，课堂内容也不会因此改变。
+            </Text>
+            <Box style={{ marginTop: 'auto', flexDirection: 'row', alignItems: 'flex-end', gap: '12px' }}>
+                <Text
+                    style={{
+                        fontSize: 52,
+                        fontWeight: 'bold',
+                        lineHeight: 1,
+                        color: '#C8A02C',
+                        fontFamily: 'Source Han Serif SC, 思源宋体, Noto Serif SC, Georgia, serif',
+                    }}
+                >
+                    01
+                </Text>
+                <Text style={{ fontSize: 14, color: 'rgba(255,255,255,0.60)', paddingBottom: '8px' }}>
+                    全景总览 · OVERVIEW
+                </Text>
+            </Box>
+        </Box>
+
+        <Box style={{ width: '780px', justifyContent: 'flex-start' }}>
+            <Box style={{ flexDirection: 'row', alignItems: 'stretch', gap: '12px', height: '260px' }}>
+                <Box
+                    style={{
+                        width: '171px',
+                        padding: '24px 18px',
+                        background: '#E8EFF7',
+                        borderRadius: '12px',
+                        borderTop: '4px solid #123A63',
+                    }}
+                >
+                    <Box
+                        style={{
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '20px',
+                            background: '#123A63',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '16px',
+                        }}
+                    >
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text>
+                    </Box>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        课前 · 备课
+                    </Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#5A6675' }}>
+                        教学设计、教案、课件由 AI 出初稿，教师审校适配
+                    </Text>
+                </Box>
+
+                <Box style={{ width: '24px', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width={24} height={24} viewBox='0 0 24 24'>
+                        <path d='M4 12h14M13 7l5 5-5 5' fill='none' stroke='#2E6FB7' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
+                    </svg>
+                </Box>
+
+                <Box
+                    style={{
+                        width: '171px',
+                        padding: '24px 18px',
+                        background: '#E8EFF7',
+                        borderRadius: '12px',
+                        borderTop: '4px solid #2E6FB7',
+                    }}
+                >
+                    <Box
+                        style={{
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '20px',
+                            background: '#2E6FB7',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '16px',
+                        }}
+                    >
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text>
+                    </Box>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        课中 · 授课
+                    </Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#5A6675' }}>
+                        签到、投票、词云、抢答把应答率拉满，实时看见谁没懂
+                    </Text>
+                </Box>
+
+                <Box style={{ width: '24px', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width={24} height={24} viewBox='0 0 24 24'>
+                        <path d='M4 12h14M13 7l5 5-5 5' fill='none' stroke='#2E6FB7' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
+                    </svg>
+                </Box>
+
+                <Box
+                    style={{
+                        width: '171px',
+                        padding: '24px 18px',
+                        background: '#E8EFF7',
+                        borderRadius: '12px',
+                        borderTop: '4px solid #2E6FB7',
+                    }}
+                >
+                    <Box
+                        style={{
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '20px',
+                            background: '#2E6FB7',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '16px',
+                        }}
+                    >
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+                    </Box>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        课后 · 巩固
+                    </Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#5A6675' }}>
+                        AI 出题、AI 批阅、AI 答疑接住重复劳动，教师只做主观判断
+                    </Text>
+                </Box>
+
+                <Box style={{ width: '24px', alignItems: 'center', justifyContent: 'center' }}>
+                    <svg width={24} height={24} viewBox='0 0 24 24'>
+                        <path d='M4 12h14M13 7l5 5-5 5' fill='none' stroke='#2E6FB7' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round' />
+                    </svg>
+                </Box>
+
+                <Box
+                    style={{
+                        width: '171px',
+                        padding: '24px 18px',
+                        background: '#E8EFF7',
+                        borderRadius: '12px',
+                        borderTop: '4px solid #C8A02C',
+                    }}
+                >
+                    <Box
+                        style={{
+                            width: '40px',
+                            height: '40px',
+                            borderRadius: '20px',
+                            background: '#C8A02C',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: '16px',
+                        }}
+                    >
+                        <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>4</Text>
+                    </Box>
+                    <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#123A63', marginBottom: '10px' }}>
+                        学情 · 画像
+                    </Text>
+                    <Text style={{ fontSize: 14, lineHeight: 1.6, color: '#5A6675' }}>
+                        平台给学生分层，教师据此设定个性化成长路线
+                    </Text>
+                </Box>
+            </Box>
+
+            <Box style={{ height: '86px', alignItems: 'center', justifyContent: 'center', marginTop: '18px' }}>
+                <svg width={780} height={86} viewBox='0 0 780 86'>
+                    <defs>
+                        <marker id='back02' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'>
+                            <path d='M2 1L8 5L2 9' fill='none' stroke='#C8A02C' strokeWidth='1.8' strokeLinecap='round' strokeLinejoin='round' />
+                        </marker>
+                    </defs>
+                    <path d='M672 12 C 672 70, 108 70, 108 12' fill='none' stroke='#C8A02C' strokeWidth='2' strokeDasharray='7 5' markerEnd='url(#back02)' />
+                </svg>
+            </Box>
+
+            <Box
+                style={{
+                    width: '780px',
+                    padding: '22px 28px',
+                    background: '#F4F8FC',
+                    borderLeft: '4px solid #C8A02C',
+                    borderRadius: '10px',
+                    marginTop: '14px',
+                }}
+            >
+                <Text style={{ fontSize: 17, lineHeight: 1.65, color: '#1F2933' }}>
+                    <span style={{ fontWeight: 'bold', color: '#123A63' }}>闭环的收口动作：</span>
+                    第四章错题分布回到课前，决定下一堂课重点讲什么；学习预警名单进入人工复核，确认后再干预。判断这一步始终由人来做，AI 只负责把数据摆到你面前。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: '44px', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Text style={{ fontSize: 14, color: '#8A94A3' }}>生成式 AI 赋能教学全流程 · 学习通落地路径</Text>
+        <Text style={{ fontSize: 14, color: '#123A63' }}>02 / 10</Text>
+    </Box>
+</Slide>
